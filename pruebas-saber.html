@@ -75,7 +75,20 @@ svg{max-width:100%;height:auto;display:block}svg text{font-family:Nunito,sans-se
 select{font:700 .85rem Nunito,sans-serif;padding:.35em .7em;border-radius:10px;border:1px solid var(--line);background:#fff}
 .gl dt{font-weight:800;color:var(--gd);margin-top:8px}.gl dd{font-size:.9rem;color:var(--ink);margin-left:0}
 .err{background:#fdecec;color:#7b1620;border-radius:12px;padding:14px;margin-top:14px}
-@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.rowl{grid-template-columns:1fr;gap:3px}.hb{grid-template-columns:1fr 46px}.hb .r{grid-column:1/-1;order:3}}
+
+.intro{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-top:12px;padding:12px 14px;box-shadow:0 5px 14px rgba(12,42,24,.06)}
+.intro p{font-size:.88rem;color:var(--mut);margin-bottom:8px}.intro p b{color:var(--gd)}
+.lv{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.lv div{border-radius:12px;padding:8px 10px;color:#fff;line-height:1.2}.lv b{display:block;font:800 .9rem Sora,sans-serif}.lv span{display:block;font:800 1.15rem Nunito,sans-serif;margin-top:2px}.lv small{display:block;font-size:.72rem;opacity:.92;margin-top:2px;font-weight:600}
+.lv .a1{background:var(--l1)}.lv .a2{background:var(--l2);color:#3a2500}.lv .a3{background:var(--l3);color:#0d3318}.lv .a4{background:var(--l4)}
+.intro details{margin-top:8px}.intro summary{cursor:pointer;font:800 .82rem Nunito,sans-serif;color:var(--n)}
+.intro table{width:100%;border-collapse:collapse;font-size:.8rem;margin-top:6px}.intro th,.intro td{padding:4px 6px;text-align:center;border-bottom:1px solid var(--line)}.intro td:first-child,.intro th:first-child{text-align:left;font-weight:800;color:var(--gd)}
+.acc{scroll-margin-top:74px;border-left:6px solid var(--ac,var(--g));transition:box-shadow .2s,transform .2s}
+.acc:hover{box-shadow:0 8px 20px rgba(12,42,24,.12)}.acc[open]{box-shadow:0 10px 26px rgba(18,48,110,.18);border-color:var(--ac,var(--g))}
+.acc>summary{padding:11px 14px}.acc .tt span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.acc[open]>summary{background:linear-gradient(90deg,#f4f9ff,#fff)}
+.acc .chev{width:28px;height:28px;border-radius:50%;background:#eef4ee;display:grid;place-items:center;font-size:.85rem}
+@media(max-width:760px){.lv{grid-template-columns:repeat(2,1fr)}.kpis{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.rowl{grid-template-columns:1fr;gap:3px}.hb{grid-template-columns:1fr 46px}.hb .r{grid-column:1/-1;order:3}}
 @media print{.bar,.top .back{display:none}.acc>.body{display:block!important}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -87,7 +100,7 @@ select{font:700 .85rem Nunito,sans-serif;padding:.35em .7em;border-radius:10px;b
  <button class="tab" role="tab" id="t3" aria-selected="true" data-g="3">Grado 3°</button>
  <button class="tab" role="tab" id="t5" aria-selected="false" data-g="5">Grado 5°</button>
  <span class="sp"></span>
- <button class="mini" id="openAll">Abrir todo</button><button class="mini" id="closeAll">Cerrar todo</button>
+ <button class="mini" id="closeAll">⤒ Cerrar todo</button>
 </div>
 <p class="meta" id="meta"></p>
 <div id="app"><p class="sub" style="margin-top:14px">Cargando resultados…</p></div>
@@ -123,7 +136,7 @@ function line(series,labels,o){o=o||{};var W=o.w||560,H=o.h||200,pl=44,pr=22,pt=
   s+='<polyline fill="none" stroke="'+se.c+'" stroke-width="'+(se.w||3)+'" stroke-linejoin="round" points="'+pts.map(function(p){return p[0]+','+p[1]}).join(' ')+'"/>';
   se.v.forEach(function(v,i){if(v==null)return;s+='<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="'+(se.w>2?5:3.5)+'" fill="#fff" stroke="'+se.c+'" stroke-width="2.5"><title>'+esc(se.n)+' · '+labels[i]+': '+f0(v)+'</title></circle>';if(o.vals&&se.lab!==false)s+='<text x="'+X(i)+'" y="'+(Y(v)-10)+'" font-size="12" font-weight="800" text-anchor="middle" fill="'+se.c+'">'+f0(v)+'</text>'})});
  return s+'</svg>'}
-function acc(id,ico,bg,title,sub,body,open){return '<details class="acc" id="a-'+id+'" data-k="'+id+'"'+(open?' open':'')+'><summary><span class="ic" style="--bgc:'+bg+'">'+ico+'</span><span class="tt"><b>'+title+'</b><span>'+sub+'</span></span><span class="chev">▾</span></summary><div class="body">'+body+'</div></details>'}
+function acc(id,ico,bg,title,sub,body,open){var AC={res:'#12306e',are:'#2b7a3a',cur:'#f58220',fd:'#d92d3a',prog:'#1c6e3a',soc:'#e0a100',gui:'#7b8a80'};return '<details class="acc" id="a-'+id+'" data-k="'+id+'" style="--ac:'+AC[id]+'"'+(open?' open':'')+'><summary><span class="ic" style="--bgc:'+bg+'">'+ico+'</span><span class="tt"><b>'+title+'</b><span>'+sub+'</span></span><span class="chev">▾</span></summary><div class="body">'+body+'</div></details>'}
 /* ---------- secciones ---------- */
 function secResumen(g){var d=D.grades[g],A=d.areas,L=d.glob_lvl;
  var rank=AREAS.map(function(a){return {a:a,v:sa(A[a].lvl),i:A[a].lvl[0]}}).sort(function(x,y){return y.v-x.v}),best=rank[0],worst=rank[rank.length-1];
@@ -198,9 +211,16 @@ function secGuia(){return '<dl class="gl"><dt>Niveles de desempeño</dt><dd><b>I
  '<dt>Punto A, B, C y D (grado 5°)</dt><dd>Aplicaciones sucesivas durante el año. El Punto D es la prueba final (noviembre de 2026).</dd>'+
  '<dt>Fuente y privacidad</dt><dd>Informes institucionales, sábanas y listados del operador de la prueba (ya agregados). Este tablero <b>no muestra nombres ni resultados individuales</b>; para el seguimiento por estudiante use el informe individual.</dd>'+
  '<dt>Cómo se cuenta</dt><dd>Las preguntas por componente usan a todos los estudiantes del curso (incluye omisiones), igual que el informe oficial.</dd></dl>'}
+function intro(g){var GC=g==='3'?[250,318,380]:[253,324,392],r=function(c){return [[100,c[0]],[c[0]+1,c[1]],[c[1]+1,c[2]],[c[2]+1,500]]},G4=r(GC),
+ d=D.grades[g],tx=['Necesita apoyo urgente','Logra lo básico','Cumple lo esperado','Supera lo esperado'];
+ var h='<div class="intro"><p><b>¿Cómo leer los niveles?</b> Cada estudiante recibe un puntaje de 100 a 500 y queda en uno de 4 niveles. Estos son los rangos del <b>puntaje global de '+g+'°</b>:</p><div class="lv">'+
+ G4.map(function(x,i){return '<div class="a'+(i+1)+'"><b>'+NIV[i]+'</b><span>'+x[0]+' – '+x[1]+'</span><small>'+tx[i]+'</small></div>'}).join('')+'</div>'+
+ '<details><summary>Ver rangos de cada área ▾</summary><table><tr><th>Área</th>'+NIV.map(function(n){return '<th>'+n+'</th>'}).join('')+'</tr>'+
+ AREAS.map(function(a){var q=r(d.areas[a].cuts);return '<tr><td>'+ICO[a]+' '+a+'</td>'+q.map(function(x){return '<td>'+x[0]+'–'+x[1]+'</td>'}).join('')+'</tr>'}).join('')+'</table></details></div>';return h}
 /* ---------- render ---------- */
 function render(){var g=G,h='';
  var m=D.meta;$('#meta').textContent=m.sede+' · '+m.ciudad+' · aplicación '+m.aplicacion.split('-').reverse().join('/')+' · '+m.prueba;
+ h+=intro(g);
  h+=acc('res','📌','#e3efff','Resumen del año','Grado '+g+'° · '+resumenSub(g),secResumen(g),OPEN['res']!==false);
  h+=acc('are','📊','#e6f2e8','Resultados por área','Mejor y peor área · '+areasSub(g).replace('Mejor: ','').replace(' · Por reforzar: ',' → '),secAreas(g),!!OPEN['are']);
  h+=acc('cur','🏫','#fff1dc','Comparar cursos',cursosSub(g),secCursos(g),!!OPEN['cur']);
@@ -210,11 +230,10 @@ function render(){var g=G,h='';
  h+=acc('soc','💛','#fff6d6','Habilidades socioemocionales y factores asociados',socioSub(g),secSocio(g),!!OPEN['soc']);
  h+=acc('gui','❓','#eef0f4','Guía de lectura y fuentes','Qué significan los niveles, puntajes y porcentajes',secGuia(),false);
  $('#app').innerHTML=h;
- document.querySelectorAll('.acc').forEach(function(e){e.addEventListener('toggle',function(){OPEN[e.dataset.k]=e.open})});
+ document.querySelectorAll('.acc').forEach(function(e){e.addEventListener('toggle',function(){OPEN[e.dataset.k]=e.open;if(e.open){document.querySelectorAll('.acc').forEach(function(o){if(o!==e&&o.open){o.open=false}});setTimeout(function(){e.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})},60)}})});
  $('#selC').addEventListener('change',paintCArea);paintCArea();
  var chips=document.querySelectorAll('#chA .chip');chips.forEach(function(c){c.addEventListener('click',function(){chips.forEach(function(x){x.setAttribute('aria-pressed',x===c)});paintFD(c.dataset.a)})});paintFD(AREAS[0])}
 document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){G=t.dataset.g;document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected',x===t)});render();history.replaceState(null,'','#g'+G)})});
-$('#openAll').addEventListener('click',function(){document.querySelectorAll('.acc').forEach(function(e){e.open=true})});
 $('#closeAll').addEventListener('click',function(){document.querySelectorAll('.acc').forEach(function(e){e.open=false})});
 if(/g5/.test(location.hash)){G='5';$('#t5').setAttribute('aria-selected',true);$('#t3').setAttribute('aria-selected',false)}
 fetch('datos/pruebas-saber-2026.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){D=j;render()}).catch(function(){$('#app').innerHTML='<div class="err"><b>No se pudieron cargar los datos.</b> Abra la página desde el sitio publicado (no como archivo local) e intente de nuevo.</div>'});
