@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12306e">
+<title>Pruebas externas 2026 · Grados 3° y 5° · ColBolívar</title>
+<meta name="description" content="Tablero de resultados de las pruebas externas 2026 de grados 3° y 5° (sede San Martín): niveles, áreas, fortalezas, debilidades y avance en el año.">
+<link rel="icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#2b7a3a;--gd:#1c4f27;--o:#f58220;--n:#12306e;--r:#d92d3a;--ink:#16241b;--mut:#4a5b50;--bg:#eef4ee;--card:#fff;--line:#d3e0d5;
+--l1:#d92d3a;--l2:#f2a43a;--l3:#6dbb7e;--l4:#1c6e3a}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:16px/1.5 Nunito,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+h1,h2,h3{font-family:Sora,Nunito,sans-serif;line-height:1.2;color:var(--gd)}
+a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid var(--o);outline-offset:3px}
+.top{background:linear-gradient(135deg,#0b1a44,#12306e 60%,#1c4f27);color:#fff}
+.top .in{max-width:1100px;margin:0 auto;padding:14px clamp(14px,3vw,28px) 38px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top img{width:56px;height:auto;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+.top h1{color:#fff;font-size:clamp(1.25rem,3.6vw,1.9rem)}.top p{opacity:.85;font-size:.9rem}
+.top .back{margin-left:auto;text-decoration:none;color:#fff;font-weight:700;font-size:.88rem;padding:.4em 1em;border:1px solid rgba(255,255,255,.5);border-radius:999px}
+.top .back:hover{background:rgba(255,255,255,.16)}
+main{max-width:1100px;margin:0 auto;padding:0 clamp(12px,3vw,28px) 40px}
+.bar{position:sticky;top:0;z-index:20;margin-top:-24px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 10px;box-shadow:0 8px 20px rgba(12,42,24,.12)}
+.tab{font:800 .95rem Nunito,sans-serif;border:2px solid var(--line);background:#fff;color:var(--gd);border-radius:12px;padding:.45em 1.1em;cursor:pointer}
+.tab[aria-selected=true]{background:var(--n);border-color:var(--n);color:#fff}
+.bar .sp{flex:1}.mini{font:700 .8rem Nunito,sans-serif;border:1px solid var(--line);background:#f6faf6;color:var(--mut);border-radius:10px;padding:.35em .8em;cursor:pointer}
+.meta{font-size:.8rem;color:var(--mut);margin:10px 4px 0}
+.acc{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-top:12px;box-shadow:0 5px 14px rgba(12,42,24,.06);overflow:hidden}
+.acc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:13px 16px}
+.acc>summary::-webkit-details-marker{display:none}
+.acc .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:1.2rem;background:var(--bgc,#e6f2e8);flex:none}
+.acc .tt{flex:1;min-width:0}.acc .tt b{display:block;font:800 1.02rem Sora,sans-serif;color:var(--gd)}
+.acc .tt span{display:block;font-size:.85rem;color:var(--mut);margin-top:1px}
+.acc .chev{transition:transform .25s;color:var(--mut);font-size:1.1rem}.acc[open] .chev{transform:rotate(180deg)}
+.acc .body{padding:4px 16px 18px;border-top:1px dashed var(--line);animation:fd .3s}
+@keyframes fd{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.kpi{border:1px solid var(--line);border-top:4px solid var(--c,var(--g));border-radius:14px;padding:10px 12px;background:#fbfdfb}
+.kpi b{display:block;font:800 1.7rem/1.1 Sora,sans-serif;color:var(--c,var(--g))}.kpi span{font-size:.8rem;color:var(--mut);display:block;line-height:1.3}
+.say{background:#f4f9ff;border-left:5px solid var(--n);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:.95rem}
+.say ul{margin:4px 0 0 18px}.say li{margin:3px 0}
+.ok{border-left-color:var(--g);background:#f1f9f2}.warn{border-left-color:var(--o);background:#fff7ee}.bad{border-left-color:var(--r);background:#fdf0f0}
+h3.h{font-size:.98rem;margin:16px 0 6px}
+.sub{font-size:.83rem;color:var(--mut);margin:0 0 8px}
+.stk{display:flex;height:26px;border-radius:8px;overflow:hidden;background:#e8efe9}
+.stk i{display:grid;place-items:center;font:800 .72rem Nunito,sans-serif;color:#fff;font-style:normal;min-width:0;white-space:nowrap;overflow:hidden}
+.stk .s1{background:var(--l1)}.stk .s2{background:var(--l2);color:#3a2500}.stk .s3{background:var(--l3);color:#0d3318}.stk .s4{background:var(--l4)}
+.rowl{display:grid;grid-template-columns:130px 1fr;gap:10px;align-items:center;margin:7px 0;font-size:.88rem}
+.rowl .nm{font-weight:800;color:var(--gd);line-height:1.2}.rowl .nm small{display:block;font-weight:600;color:var(--mut)}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;color:var(--mut);margin:6px 0}
+.leg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.band{position:relative;height:26px;border-radius:8px;overflow:hidden;display:flex}
+.band div{height:100%;opacity:.28}.band .mk{position:absolute;top:0;bottom:0;width:4px;background:#0b1a44;opacity:1;border-radius:2px;box-shadow:0 0 0 2px #fff}
+.band .lbl{position:absolute;top:50%;transform:translateY(-50%);font:800 .78rem Nunito,sans-serif;color:#0b1a44;background:#fff;border-radius:6px;padding:0 6px;opacity:1}
+table.hm{width:100%;border-collapse:separate;border-spacing:4px;font-size:.85rem}
+.hm th{font:800 .76rem Nunito,sans-serif;color:var(--mut);text-align:center;padding:2px}.hm th:first-child,.hm td:first-child{text-align:left}
+.hm td{text-align:center;border-radius:8px;padding:8px 4px;font-weight:800}.hm td:first-child{background:none;color:var(--gd)}
+.c1{background:#f9d4d7;color:#7b1620}.c2{background:#fde3bb;color:#6b3f00}.c3{background:#cfeed6;color:#0f4a22}.c4{background:#a9dcb7;color:#0a3a1a}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{font:800 .82rem Nunito,sans-serif;border:2px solid var(--line);background:#fff;color:var(--gd);border-radius:99px;padding:.3em .9em;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.hb{display:grid;grid-template-columns:minmax(120px,38%) 1fr 46px;gap:8px;align-items:center;margin:6px 0;font-size:.85rem}
+.hb .t{line-height:1.25;font-weight:700}.hb .r{height:14px;border-radius:99px;background:#e6efe7;overflow:hidden}.hb .r i{display:block;height:100%;border-radius:99px;background:var(--c)}
+.hb .v{font-weight:800;text-align:right}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{border:1px solid var(--line);border-radius:14px;padding:10px 12px}.box.g{background:#f3faf4;border-color:#bfe0c6}.box.rd{background:#fff6f6;border-color:#f0c4c8}
+.box h4{font:800 .92rem Sora,sans-serif;margin-bottom:4px}
+.dl{list-style:none;padding:0}.dl li{padding:6px 0;border-bottom:1px dashed rgba(0,0,0,.1);font-size:.85rem;line-height:1.35}.dl li:last-child{border:0}
+.dl b{display:inline-block;min-width:44px;font-weight:800}
+svg{max-width:100%;height:auto;display:block}svg text{font-family:Nunito,sans-serif}
+.note{font-size:.8rem;color:var(--mut);background:#f7faf7;border-radius:10px;padding:8px 12px;margin-top:10px}
+select{font:700 .85rem Nunito,sans-serif;padding:.35em .7em;border-radius:10px;border:1px solid var(--line);background:#fff}
+.gl dt{font-weight:800;color:var(--gd);margin-top:8px}.gl dd{font-size:.9rem;color:var(--ink);margin-left:0}
+.err{background:#fdecec;color:#7b1620;border-radius:12px;padding:14px;margin-top:14px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.rowl{grid-template-columns:1fr;gap:3px}.hb{grid-template-columns:1fr 46px}.hb .r{grid-column:1/-1;order:3}}
+@media print{.bar,.top .back{display:none}.acc>.body{display:block!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><img src="assets/img/escudo.webp" alt="Escudo del colegio"><div><h1>Pruebas externas 2026 · Grados 3° y 5°</h1><p>Tablero de resultados para docentes · Sede San Martín</p></div><a class="back" href="index.html">← Volver al portal</a></div></header>
+<main>
+<div class="bar" role="tablist" aria-label="Elegir grado">
+ <button class="tab" role="tab" id="t3" aria-selected="true" data-g="3">Grado 3°</button>
+ <button class="tab" role="tab" id="t5" aria-selected="false" data-g="5">Grado 5°</button>
+ <span class="sp"></span>
+ <button class="mini" id="openAll">Abrir todo</button><button class="mini" id="closeAll">Cerrar todo</button>
+</div>
+<p class="meta" id="meta"></p>
+<div id="app"><p class="sub" style="margin-top:14px">Cargando resultados…</p></div>
+</main>
+<script>
+(function(){
+var $=function(q){return document.querySelector(q)};
+var NIV=['Insuficiente','Mínimo','Satisfactorio','Avanzado'],AREAS=['Matemáticas','Lenguaje','Sociales y Ciudadanas','Ciencias Naturales','Inglés'];
+var ICO={'Matemáticas':'➗','Lenguaje':'📖','Sociales y Ciudadanas':'🌎','Ciencias Naturales':'🔬','Inglés':'🗣️'};
+var COL=['var(--l1)','var(--l2)','var(--l3)','var(--l4)'];
+var D=null,G='3',OPEN={};
+function f1(x){return (Math.round(x*10)/10).toFixed(1).replace('.',',')}
+function f0(x){return Math.round(x)}
+function pc(x){return f0(x)+'%'}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function lvOf(v,cuts){var k=0;cuts.forEach(function(c){if(v>c)k++});return k}
+function colPct(p){return p>=55?'var(--g)':p>=40?'var(--l2)':'var(--r)'}
+function sa(l){return l[2]+l[3]}
+/* ---------- piezas gráficas ---------- */
+function stack(l){return '<div class="stk" role="img" aria-label="'+NIV.map(function(n,i){return n+' '+f0(l[i])+'%'}).join(', ')+'">'+l.map(function(v,i){return v>0?'<i class="s'+(i+1)+'" style="width:'+v+'%" title="'+NIV[i]+': '+f1(v)+'%">'+(v>=7?f0(v)+'%':'')+'</i>':''}).join('')+'</div>'}
+function legend(){return '<div class="leg">'+NIV.map(function(n,i){return '<span><i style="background:'+COL[i]+'"></i>'+n+'</span>'}).join('')+'</div>'}
+function band(avg,cuts){var lo=100,hi=500,w=hi-lo,e=[lo].concat(cuts,[hi]),h='';for(var i=0;i<4;i++)h+='<div style="width:'+((e[i+1]-e[i])/w*100)+'%;background:'+COL[i]+'"></div>';
+ var p=(avg-lo)/w*100,left=p>80;return '<div class="band" role="img" aria-label="Promedio '+f0(avg)+' en escala 100 a 500">'+h+'<span class="mk" style="left:calc('+p+'% - 2px)"></span><span class="lbl" style="'+(left?'right:calc('+(100-p)+'% + 8px)':'left:calc('+p+'% + 8px)')+'">'+f0(avg)+'</span></div>'}
+function hbars(items){return items.map(function(x){return '<div class="hb"><div class="t">'+esc(x.name)+'</div><div class="r"><i style="width:'+x.pct+'%;--c:'+colPct(x.pct)+'"></i></div><div class="v">'+pc(x.pct)+'</div></div>'}).join('')}
+function line(series,labels,o){o=o||{};var W=o.w||560,H=o.h||200,pl=44,pr=22,pt=18,pb=28,ins=22,all=[];series.forEach(function(s){s.v.forEach(function(v){if(v!=null)all.push(v)})});
+ var lo=Math.min.apply(0,all),hi=Math.max.apply(0,all),span=Math.max(hi-lo,20),step=[10,20,25,50,100].filter(function(t){return span/t<=4.5})[0]||100;
+ var mn=o.min!=null?o.min:Math.floor((lo-span*.15)/step)*step,mx=o.max!=null?o.max:Math.ceil((hi+span*.2)/step)*step;
+ var X=function(i){return pl+ins+i*(W-pl-pr-2*ins)/(labels.length-1)},Y=function(v){return pt+(mx-v)/(mx-mn)*(H-pt-pb)};
+ var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(o.aria||'Gráfico de líneas')+'">';
+ for(var t=mn;t<=mx+0.01;t+=step){s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(t)+'" y2="'+Y(t)+'" stroke="#dfe8e0"/><text x="'+(pl-6)+'" y="'+(Y(t)+4)+'" font-size="11" text-anchor="end" fill="#4a5b50">'+f0(t)+'</text>'}
+ labels.forEach(function(l,i){s+='<text x="'+X(i)+'" y="'+(H-8)+'" font-size="12" font-weight="700" text-anchor="middle" fill="#16241b">'+esc(l)+'</text>'});
+ series.forEach(function(se){var pts=se.v.map(function(v,i){return v==null?null:[X(i),Y(v)]}).filter(Boolean);
+  s+='<polyline fill="none" stroke="'+se.c+'" stroke-width="'+(se.w||3)+'" stroke-linejoin="round" points="'+pts.map(function(p){return p[0]+','+p[1]}).join(' ')+'"/>';
+  se.v.forEach(function(v,i){if(v==null)return;s+='<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="'+(se.w>2?5:3.5)+'" fill="#fff" stroke="'+se.c+'" stroke-width="2.5"><title>'+esc(se.n)+' · '+labels[i]+': '+f0(v)+'</title></circle>';if(o.vals&&se.lab!==false)s+='<text x="'+X(i)+'" y="'+(Y(v)-10)+'" font-size="12" font-weight="800" text-anchor="middle" fill="'+se.c+'">'+f0(v)+'</text>'})});
+ return s+'</svg>'}
+function acc(id,ico,bg,title,sub,body,open){return '<details class="acc" id="a-'+id+'" data-k="'+id+'"'+(open?' open':'')+'><summary><span class="ic" style="--bgc:'+bg+'">'+ico+'</span><span class="tt"><b>'+title+'</b><span>'+sub+'</span></span><span class="chev">▾</span></summary><div class="body">'+body+'</div></details>'}
+/* ---------- secciones ---------- */
+function secResumen(g){var d=D.grades[g],A=d.areas,L=d.glob_lvl;
+ var rank=AREAS.map(function(a){return {a:a,v:sa(A[a].lvl),i:A[a].lvl[0]}}).sort(function(x,y){return y.v-x.v}),best=rank[0],worst=rank[rank.length-1];
+ var cs=Object.keys(d.courses).map(function(c){return {c:c,v:d.courses[c].glob_avg}}).sort(function(x,y){return y.v-x.v}),gap=cs[0].v-cs[cs.length-1].v;
+ var h='<div class="kpis">'+
+ '<div class="kpi" style="--c:var(--n)"><b>'+d.n+'</b><span>estudiantes evaluados en '+Object.keys(d.courses).length+' cursos</span></div>'+
+ '<div class="kpi" style="--c:var(--g)"><b>'+f0(d.glob_avg)+'</b><span>puntaje global promedio (escala 100–500)</span></div>'+
+ '<div class="kpi" style="--c:var(--l4)"><b>'+pc(sa(L))+'</b><span>en nivel Satisfactorio o Avanzado</span></div>'+
+ '<div class="kpi" style="--c:var(--r)"><b>'+pc(L[0])+'</b><span>en nivel Insuficiente (necesitan apoyo urgente)</span></div></div>';
+ h+='<h3 class="h">Distribución de todos los estudiantes por nivel</h3>'+stack(L)+legend();
+ var okC=(sa(L)>=50);
+ h+='<div class="say '+(okC?'ok':(L[0]>=35?'bad':'warn'))+'"><b>Lectura rápida</b><ul>'+
+ '<li><b>'+pc(sa(L))+'</b> de los estudiantes alcanzó Satisfactorio o Avanzado y <b>'+pc(L[0]+L[1])+'</b> está en Insuficiente o Mínimo.</li>'+
+ '<li>Área con mejor resultado: <b>'+best.a+'</b> ('+pc(best.v)+' en Satisfactorio/Avanzado). Área que más necesita refuerzo: <b>'+worst.a+'</b> ('+pc(worst.v)+'; '+pc(worst.i)+' en Insuficiente).</li>'+
+ '<li>Mejor curso: <b>'+cs[0].c+'</b> ('+f0(cs[0].v)+' pts); curso con más camino por recorrer: <b>'+cs[cs.length-1].c+'</b> ('+f0(cs[cs.length-1].v)+' pts). Diferencia entre cursos: <b>'+f0(gap)+' puntos</b>.</li></ul></div>';
+ h+='<h3 class="h">Por curso</h3>'+Object.keys(d.courses).map(function(c){var k=d.courses[c];return '<div class="rowl"><div class="nm">Curso '+c+'<small>'+k.n+' estudiantes · prom. '+f0(k.glob_avg)+'</small></div>'+stack(k.glob_lvl)+'</div>'}).join('');
+ return h}
+function resumenSub(g){var d=D.grades[g];return 'Promedio '+f0(d.glob_avg)+' · '+pc(sa(d.glob_lvl))+' en Satisfactorio/Avanzado · '+pc(d.glob_lvl[0])+' en Insuficiente'}
+function secAreas(g){var d=D.grades[g],h='<p class="sub">La barra muestra dónde cae el promedio del grado dentro de los 4 niveles de cada área (la escala va de 100 a 500 y los cortes cambian según el área).</p>'+legend();
+ AREAS.forEach(function(a){var x=d.areas[a];h+='<div class="rowl"><div class="nm">'+ICO[a]+' '+a+'<small>'+NIV[lvOf(x.avg,x.cuts)]+'</small></div><div>'+band(x.avg,x.cuts)+'<div style="height:5px"></div>'+stack(x.lvl)+'</div></div>'});
+ var ord=AREAS.slice().sort(function(a,b){return sa(d.areas[b].lvl)-sa(d.areas[a].lvl)});
+ h+='<div class="say"><b>¿Cómo se lee?</b> La franja de color es el promedio del grado ubicado en los niveles; la barra de abajo reparte a los estudiantes. Orden de áreas por % en Satisfactorio/Avanzado: '+ord.map(function(a){return '<b>'+a+'</b> '+pc(sa(d.areas[a].lvl))}).join(' › ')+'.</div>';return h}
+function areasSub(g){var d=D.grades[g],o=AREAS.slice().sort(function(a,b){return sa(d.areas[b].lvl)-sa(d.areas[a].lvl)});return 'Mejor: '+o[0]+' · Por reforzar: '+o[4]}
+function secCursos(g){var d=D.grades[g],cs=Object.keys(d.courses),h='<p class="sub">Cada casilla es el promedio del curso en esa área, coloreado según el nivel en que cae (rojo = Insuficiente … verde oscuro = Avanzado).</p><table class="hm"><tr><th></th><th>Global</th>'+AREAS.map(function(a){return '<th>'+ICO[a]+'<br>'+a.split(' ')[0]+'</th>'}).join('')+'</tr>';
+ var GC=g==='3'?[250,318,380]:[253,324,392];
+ cs.forEach(function(c){var k=d.courses[c];h+='<tr><td>'+c+'<br><small style="font-weight:600;color:var(--mut)">'+k.n+' est.</small></td><td class="c'+(lvOf(k.glob_avg,GC)+1)+'">'+f0(k.glob_avg)+'</td>'+AREAS.map(function(a){var v=k.areas[a].avg;return '<td class="c'+(lvOf(v,d.areas[a].cuts)+1)+'" title="'+NIV[lvOf(v,d.areas[a].cuts)]+'">'+f0(v)+'</td>'}).join('')+'</tr>'});
+ h+='</table>'+legend();
+ h+='<h3 class="h">Distribución por nivel en un área</h3><select id="selC" aria-label="Área">'+AREAS.map(function(a){return '<option>'+a+'</option>'}).join('')+'</select><div id="cArea" style="margin-top:8px"></div>';
+ return h}
+function paintCArea(){var d=D.grades[G],a=$('#selC').value,h='';Object.keys(d.courses).forEach(function(c){var k=d.courses[c].areas[a];h+='<div class="rowl"><div class="nm">Curso '+c+'<small>prom. '+f0(k.avg)+'</small></div>'+stack(k.lvl)+'</div>'});h+='<div class="rowl"><div class="nm"><b>Todo el grado</b><small>prom. '+f0(d.areas[a].avg)+'</small></div>'+stack(d.areas[a].lvl)+'</div>';$('#cArea').innerHTML=h+legend()}
+function cursosSub(g){var d=D.grades[g],cs=Object.keys(d.courses).sort(function(a,b){return d.courses[b].glob_avg-d.courses[a].glob_avg});return cs.map(function(c){return c+' ('+f0(d.courses[c].glob_avg)+')'}).join(' › ')}
+function secFD(g){var d=D.grades[g],all=[];AREAS.forEach(function(a){d.agg[a].des.forEach(function(x){all.push({a:a,n:x.name,p:x.pct,k:x.items})})});all.sort(function(x,y){return y.p-x.p});
+ var top=all.slice(0,5),bot=all.slice(-5).reverse();
+ var li=function(arr){return '<ul class="dl">'+arr.map(function(x){return '<li><b style="color:'+colPct(x.p)+'">'+pc(x.p)+'</b> <span title="'+esc(x.n)+'">'+esc(x.n.length>150?x.n.slice(0,147)+'…':x.n)+'</span><br><small style="color:var(--mut)">'+ICO[x.a]+' '+x.a+' · '+x.k+(x.k>1?' preguntas':' pregunta')+'</small></li>'}).join('')+'</ul>'};
+ var h='<p class="sub">Se calcula con el % de respuestas correctas en cada pregunta, agrupadas por componente, competencia y desempeño (estándar). Verde ≥ 55% · ámbar 40–54% · rojo &lt; 40%.</p>'+
+ '<div class="two"><div class="box g"><h4>💪 Mayores fortalezas del grado</h4>'+li(top)+'</div><div class="box rd"><h4>🎯 Prioridades de refuerzo</h4>'+li(bot)+'</div></div>'+
+ '<h3 class="h">Explorar un área</h3><div class="chips" id="chA">'+AREAS.map(function(a,i){return '<button class="chip" data-a="'+a+'" aria-pressed="'+(i===0)+'">'+ICO[a]+' '+a+'</button>'}).join('')+'</div><div id="fdA"></div>';return h}
+function paintFD(a){var d=D.grades[G],x=d.agg[a],comps=x.comp.filter(function(c){return c.name!=='Componente'}),cp=x.cpt.filter(function(c){return c.name!=='Competencia'}),des=x.des.filter(function(c){return c.name!=='Desempeños'});
+ var h='<div class="two"><div><h3 class="h">Por componente</h3>'+hbars(comps)+'</div><div><h3 class="h">Por competencia</h3>'+hbars(cp)+'</div></div>';
+ var s=des.slice(0,3),w=des.slice(-3).reverse();
+ var li=function(arr){return '<ul class="dl">'+arr.map(function(z){return '<li><b style="color:'+colPct(z.pct)+'">'+pc(z.pct)+'</b> '+esc(z.name)+'</li>'}).join('')+'</ul>'};
+ h+='<div class="two" style="margin-top:10px"><div class="box g"><h4>Lo que mejor saben</h4>'+li(s)+'</div><div class="box rd"><h4>Lo que hay que reforzar</h4>'+li(w)+'</div></div>';
+ var wc=comps[comps.length-1],sc=comps[0];
+ h+='<div class="say"><b>Para el aula:</b> en '+a+', el componente más fuerte es <b>'+esc(sc.name)+'</b> ('+pc(sc.pct)+') y el que más necesita trabajo es <b>'+esc(wc.name)+'</b> ('+pc(wc.pct)+'). Conviene empezar por el desempeño de menor acierto de la lista roja.</div>';
+ $('#fdA').innerHTML=h}
+function fdSub(g){var d=D.grades[g],all=[];AREAS.forEach(function(a){d.agg[a].des.forEach(function(x){all.push(x)})});all.sort(function(x,y){return y.pct-x.pct});return 'Desde '+pc(all[0].pct)+' hasta '+pc(all[all.length-1].pct)+' de acierto por desempeño'}
+function secProg(){var p=D.progress5,L=['Punto A','Punto B','Punto C','Punto D'],ks=['A','B','C','D'],h='';
+ h+='<div class="kpis"><div class="kpi" style="--c:var(--g)"><b>+'+f0(p.glob_avg.D-p.glob_avg.A)+'</b><span>puntos de mejora en el promedio global (A → D)</span></div>'+
+ '<div class="kpi" style="--c:var(--n)"><b>'+p.AD_up+' de '+p.AD_n+'</b><span>estudiantes subieron 10 o más puntos</span></div>'+
+ '<div class="kpi" style="--c:var(--l4)"><b>'+p.lvl_up+'</b><span>estudiantes subieron de nivel</span></div>'+
+ '<div class="kpi" style="--c:var(--o)"><b>'+p.lvl_down+'</b><span>bajaron de nivel (revisar caso a caso)</span></div></div>';
+ h+='<h3 class="h">Puntaje global promedio durante el año</h3>'+line([{n:'Grado 5°',c:'#12306e',v:ks.map(function(k){return p.glob_avg[k]}),w:4}].concat(Object.keys(p.by_course).map(function(c,i){return {n:'Curso '+c,c:i?'#f58220':'#2b7a3a',v:ks.map(function(k){return p.by_course[c].glob_avg[k]}),w:2,lab:false}})),L,{vals:true,aria:'Puntaje global por punto',h:210});
+ h+='<div class="leg"><span><i style="background:#12306e"></i>Todo el grado</span>'+Object.keys(p.by_course).map(function(c,i){return '<span><i style="background:'+(i?'#f58220':'#2b7a3a')+'"></i>Curso '+c+'</span>'}).join('')+'</div>';
+ h+='<h3 class="h">Niveles en cada aplicación</h3>'+ks.map(function(k,i){var t=p.cat[k].reduce(function(a,b){return a+b},0),l=p.cat[k].map(function(v){return 100*v/t});return '<div class="rowl"><div class="nm">'+L[i]+'<small>'+t+' estudiantes</small></div>'+stack(l)+'</div>'}).join('')+legend();
+ h+='<h3 class="h">Evolución por área (promedio del grado)</h3><div class="two">'+AREAS.map(function(a){var v=ks.map(function(k){return p.areas[a][k]}),dl=v[3]-v[0];return '<div class="box"><h4>'+ICO[a]+' '+a+' <span style="font-weight:800;color:'+(dl>=0?'var(--g)':'var(--r)')+'">'+(dl>=0?'▲ +':'▼ ')+f0(dl)+'</span></h4>'+line([{n:a,c:dl>=0?'#2b7a3a':'#d92d3a',v:v}],['A','B','C','D'],{w:300,h:130,vals:true,aria:'Evolución '+a})+'</div>'}).join('')+'</div>';
+ h+='<div class="say warn"><b>Lectura rápida</b><ul><li>El promedio global subió de <b>'+f0(p.glob_avg.A)+'</b> (Punto A) a <b>'+f0(p.glob_avg.D)+'</b> (Punto D); mejoraron <b>Lenguaje</b> (+'+f0(p.areas['Lenguaje'].D-p.areas['Lenguaje'].A)+'; aunque bajó entre C y D), <b>Ciencias Naturales</b> (+'+f0(p.areas['Ciencias Naturales'].D-p.areas['Ciencias Naturales'].A)+') y <b>Sociales</b> (+'+f0(p.areas['Sociales y Ciudadanas'].D-p.areas['Sociales y Ciudadanas'].A)+'); Inglés subió poco.</li><li><b>Matemáticas</b> es la señal de alerta: pasó de '+f0(p.areas['Matemáticas'].A)+' a '+f0(p.areas['Matemáticas'].D)+' y hoy el '+pc(D.grades['5'].areas['Matemáticas'].lvl[0])+' del grado está en Insuficiente.</li><li>Los niveles se recalcularon con los cortes oficiales del informe final para poder comparar las 4 aplicaciones en igualdad de condiciones.</li></ul></div>';
+ h+='<p class="note">⚠️ Cada punto es una prueba distinta (preguntas y dificultad diferentes), así que compare <b>tendencias</b>, no décimas. Se usan los estudiantes que presentaron cada punto: A '+p.glob_n.A+', B '+p.glob_n.B+', C '+p.glob_n.C+', D '+p.glob_n.D+'.</p>';return h}
+function secSocio(g){var s=D.socio[g],h='<p class="sub">Informe PIRA (índices de 1 a 10; la referencia es 5). Respondieron '+s.participantes+' de '+s.registrados+' estudiantes ('+s.ninas+' niñas, '+s.ninos+' niños).</p>';
+ var hab=s.hab,keys=Object.keys(hab);
+ h+='<h3 class="h">Habilidades socioemocionales</h3>';
+ keys.forEach(function(k){var x=hab[k];h+='<div class="rowl"><div class="nm">'+k+'<small>'+x.clas+' · '+x.disp+'</small></div><div>'+
+  [['General',x.g,'#12306e'],['Niñas',x.ninas,'#d9468f'],['Niños',x.ninos,'#2b7ab5']].map(function(r){return '<div class="hb" style="grid-template-columns:62px 1fr 38px;margin:3px 0"><div class="t" style="font-size:.78rem">'+r[0]+'</div><div class="r"><i style="width:'+r[1]*10+'%;--c:'+r[2]+'"></i></div><div class="v">'+f1(r[1])+'</div></div>'}).join('')+'</div></div>'});
+ h+='<h3 class="h">¿Cuántos estudiantes hay en cada nivel del índice general?</h3><p class="sub">Bajo (1–3,9) · Básico (4–5,9) · Adecuado (6–7,9) · Alto (8–10)</p>';
+ [['Todos','total'],['Niñas','ninas'],['Niños','ninos']].forEach(function(r){h+='<div class="rowl"><div class="nm">'+r[0]+'</div>'+stack(s.niveles[r[1]])+'</div>'});
+ h+='<h3 class="h">Factores asociados al aprendizaje</h3><div class="two">'+Object.keys(s.factores).map(function(k){var v=s.factores[k];return '<div class="hb" style="grid-template-columns:1fr 38px"><div class="t">'+k+'<div class="r" style="margin-top:4px"><i style="width:'+v[0]*10+'%;--c:'+(v[0]>=7?'var(--g)':v[0]>=5?'var(--l2)':'var(--r)')+'"></i></div><small style="color:var(--mut);font-weight:600">'+v[1]+'</small></div><div class="v">'+f1(v[0])+'</div></div>'}).join('')+'</div>';
+ var low=keys.slice(0,3).sort(function(a,b){return hab[a].g-hab[b].g})[0];
+ h+='<div class="say"><b>Lectura rápida:</b> la habilidad con menor promedio es <b>'+low+'</b> ('+f1(hab[low].g)+'). En general las niñas puntúan más alto que los niños (índice general '+f1(hab['Índice general (IHS)'].ninas)+' vs '+f1(hab['Índice general (IHS)'].ninos)+'). Los factores de <b>apoyo docente</b> y <b>herramientas educativas</b> están en nivel básico: es un punto para fortalecer en clase.</div>';return h}
+function socioSub(g){var s=D.socio[g];return 'Índice general '+f1(s.hab['Índice general (IHS)'].g)+' de 10 · '+s.participantes+' participantes'}
+function secGuia(){return '<dl class="gl"><dt>Niveles de desempeño</dt><dd><b>Insuficiente</b>: no logra lo mínimo esperado. <b>Mínimo</b>: logra lo básico. <b>Satisfactorio</b>: cumple lo esperado. <b>Avanzado</b>: supera lo esperado.</dd>'+
+ '<dt>Puntaje (100 a 500)</dt><dd>Cada área y el puntaje global se reportan en esa escala. Los cortes de nivel son distintos por área y por grado; por eso no se comparan los puntajes crudos entre áreas, sino el nivel alcanzado.</dd>'+
+ '<dt>% de aciertos</dt><dd>Porcentaje de respuestas correctas por componente, competencia o desempeño. Sirve para decidir qué reforzar en clase.</dd>'+
+ '<dt>Punto A, B, C y D (grado 5°)</dt><dd>Aplicaciones sucesivas durante el año. El Punto D es la prueba final (noviembre de 2026).</dd>'+
+ '<dt>Fuente y privacidad</dt><dd>Informes institucionales, sábanas y listados del operador de la prueba (ya agregados). Este tablero <b>no muestra nombres ni resultados individuales</b>; para el seguimiento por estudiante use el informe individual.</dd>'+
+ '<dt>Cómo se cuenta</dt><dd>Las preguntas por componente usan a todos los estudiantes del curso (incluye omisiones), igual que el informe oficial.</dd></dl>'}
+/* ---------- render ---------- */
+function render(){var g=G,h='';
+ var m=D.meta;$('#meta').textContent=m.sede+' · '+m.ciudad+' · aplicación '+m.aplicacion.split('-').reverse().join('/')+' · '+m.prueba;
+ h+=acc('res','📌','#e3efff','Resumen del año','Grado '+g+'° · '+resumenSub(g),secResumen(g),OPEN['res']!==false);
+ h+=acc('are','📊','#e6f2e8','Resultados por área','Mejor y peor área · '+areasSub(g).replace('Mejor: ','').replace(' · Por reforzar: ',' → '),secAreas(g),!!OPEN['are']);
+ h+=acc('cur','🏫','#fff1dc','Comparar cursos',cursosSub(g),secCursos(g),!!OPEN['cur']);
+ h+=acc('fd','🎯','#fde8ea','Fortalezas y debilidades',fdSub(g),secFD(g),!!OPEN['fd']);
+ if(g==='5')h+=acc('prog','📈','#e8f7ee','Avance en el año (Puntos A → D)','Promedio global '+f0(D.progress5.glob_avg.A)+' → '+f0(D.progress5.glob_avg.D)+' · '+D.progress5.AD_up+' estudiantes subieron 10+ pts',secProg(),!!OPEN['prog']);
+ else h+=acc('prog','📈','#eef0f4','Avance en el año','Grado 3° tiene una sola aplicación (Punto D)','<p class="sub">Para grado 3° solo se cuenta con la aplicación final, por eso no se puede mostrar evolución dentro del año. A partir de este resultado se puede definir la línea de base para 2027.</p>',!!OPEN['prog']);
+ h+=acc('soc','💛','#fff6d6','Habilidades socioemocionales y factores asociados',socioSub(g),secSocio(g),!!OPEN['soc']);
+ h+=acc('gui','❓','#eef0f4','Guía de lectura y fuentes','Qué significan los niveles, puntajes y porcentajes',secGuia(),false);
+ $('#app').innerHTML=h;
+ document.querySelectorAll('.acc').forEach(function(e){e.addEventListener('toggle',function(){OPEN[e.dataset.k]=e.open})});
+ $('#selC').addEventListener('change',paintCArea);paintCArea();
+ var chips=document.querySelectorAll('#chA .chip');chips.forEach(function(c){c.addEventListener('click',function(){chips.forEach(function(x){x.setAttribute('aria-pressed',x===c)});paintFD(c.dataset.a)})});paintFD(AREAS[0])}
+document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){G=t.dataset.g;document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected',x===t)});render();history.replaceState(null,'','#g'+G)})});
+$('#openAll').addEventListener('click',function(){document.querySelectorAll('.acc').forEach(function(e){e.open=true})});
+$('#closeAll').addEventListener('click',function(){document.querySelectorAll('.acc').forEach(function(e){e.open=false})});
+if(/g5/.test(location.hash)){G='5';$('#t5').setAttribute('aria-selected',true);$('#t3').setAttribute('aria-selected',false)}
+fetch('datos/pruebas-saber-2026.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){D=j;render()}).catch(function(){$('#app').innerHTML='<div class="err"><b>No se pudieron cargar los datos.</b> Abra la página desde el sitio publicado (no como archivo local) e intente de nuevo.</div>'});
+})();
+</script>
+</body>
+</html>
