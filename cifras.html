@@ -52,6 +52,11 @@ svg text{font-family:Nunito,sans-serif}svg.line{max-height:200px}
 @keyframes lp{70%{box-shadow:0 0 0 8px rgba(47,191,91,0)}100%{box-shadow:0 0 0 0 rgba(47,191,91,0)}}
 @media(max-width:820px){.kpis{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.row2{grid-template-columns:1fr;justify-items:center}.top .back{margin-left:0}}
 @media(prefers-reduced-motion:reduce){.live:before{animation:none}}
+
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 12px}.pill{padding:.35em .8em;border-radius:99px;border:1px solid var(--c);color:var(--c);font-size:.86rem;font-weight:700;background:#fff}.pill b{font:800 1.05em Sora,sans-serif}
+.dual{display:grid;gap:12px}.rowd{display:grid;grid-template-columns:170px 1fr;gap:14px;align-items:center;padding-top:10px;border-top:1px dashed var(--line)}.rowd:first-child{border-top:0;padding-top:0}.rowd .al{font-weight:800;font-size:.92rem;color:var(--gd)}.rowd .bar+.bar{margin-top:6px}
+@media(max-width:820px){.rowd{grid-template-columns:1fr;gap:6px}}
+.duo{display:flex;justify-content:space-around;gap:10px;flex-wrap:wrap;text-align:center}.duo svg{width:150px;height:150px}.cap{font-size:.88rem;color:var(--mut);margin-top:2px}
 </style>
 <link rel="stylesheet" href="assets/css/tecno.css?v=1"><script src="assets/js/tema.js?v=1"></script>
 </head>
@@ -73,8 +78,11 @@ function linea(pts,etq){var W=520,H=170,p=26,m=Math.max.apply(null,pts.map(funct
  var d=pts.map(function(x,i){return (i?'L':'M')+xs(i).toFixed(1)+' '+ys(x.v).toFixed(1)}).join(' ');
  return '<svg class="line" viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Serie"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b7a3a" stop-opacity=".35"/><stop offset="1" stop-color="#2b7a3a" stop-opacity="0"/></linearGradient></defs><path class="a" d="'+d+' L'+xs(n-1)+' '+(H-p)+' L'+xs(0)+' '+(H-p)+'Z"/><path class="l" d="'+d+'"/>'
   +pts.map(function(x,i){return '<circle cx="'+xs(i).toFixed(1)+'" cy="'+ys(x.v).toFixed(1)+'" r="4"><title>'+E(x.e)+': '+x.v+'</title></circle>'+(i%Math.ceil(n/6)===0||i===n-1?'<text x="'+xs(i).toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle" font-size="11" fill="#4a5b50">'+E(x.e)+'</text>':'')}).join('')+'</svg>'}
+function anillo(p,lb,ar){lb=lb||'funcionan';ar=ar||(p+'% de los enlaces funcionan');var R=70,C=2*Math.PI*R,L=p/100*C;return '<svg class="donut ring" viewBox="0 0 200 200" width="170" height="170" role="img" aria-label="'+E(ar)+'"><g transform="rotate(-90 100 100)"><circle cx="100" cy="100" r="'+R+'" stroke="#e6efe7"/><circle cx="100" cy="100" r="'+R+'" stroke="#2fbf5b" stroke-linecap="round" stroke-dasharray="0 '+C+'" data-d="'+L+' '+(C-L)+'"/></g><text x="100" y="108" text-anchor="middle" font-size="38" font-weight="800" fill="#1c4f27">'+p+'%</text><text x="100" y="128" text-anchor="middle" font-size="12" fill="#4a5b50">'+E(lb)+'</text></svg>'}
 function pend(t,msg){return '<div class="pend"><b>'+t+'</b><span>'+msg+'</span></div>'}
-fetch('datos/cifras-auto.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(D){
+function J(u){return fetch(u,{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}
+Promise.all([J('datos/cifras-auto.json'),J('datos/pruebas-saber-2026.json'),J('datos/estado-enlaces.json')]).then(function(R){
+ var D=R[0],SB=R[1],ST=R[2];if(!D)throw 0;
  var d=D.documentos,a=D.aria,q=D.calidad,c=D.comunidad,ac=D.actividad,mn=D.manual||{},h='';
  var ev=q.evidencias;
  h+='<div class="kpis">'+kpi(d.total,'documentos institucionales',COL[0])+kpi(d.paginas,'páginas de documentos',COL[1])+kpi(a.temas,'temas que ARIA responde al instante',COL[2])+kpi(a.fragmentos,'fragmentos de texto buscables',COL[3])+'</div><div class="grid">';
@@ -86,6 +94,19 @@ fetch('datos/cifras-auto.json',{cache:'no-cache'}).then(function(r){if(!r.ok)thr
  h+='<section class="card"><h2>Comunidad por sede</h2><p class="sub">Personas registradas en el calendario de cumpleaños.</p><div class="row2">'+dona(sed)+'<div class="leg">'+sed.map(function(x){return '<div><i style="--c:'+x.c+'"></i>'+x.l+': <b>'+x.v+'</b></div>'}).join('')+'</div></div></section>';
  h+='<section class="card"><h2>Cumpleaños por mes</h2><p class="sub">El mes actual aparece en verde.</p>'+cols(c.por_mes,new Date().getMonth())+'</section>';
  h+='<section class="card w2"><h2>Actividad del portal</h2><p class="sub"><span class="live">Última actualización de contenidos: '+E(ac.ultimo_cambio||'—')+'</span> · cambios publicados por semana (últimas 12).</p>'+linea(ac.semanas.map(function(x){return{e:x.s.slice(5),v:x.n}}))+'</section>';
+ /* --- Salud del portal (anillo) --- */
+ if(ST&&ST.resumen&&ST.resumen.total){var rs=ST.resumen,pc=Math.round(rs.ok/rs.total*100);
+  h+='<section class="card"><h2>Salud del portal</h2><p class="sub">Enlaces revisados automáticamente cada noche.</p><div class="row2">'+anillo(pc)+'<div class="leg"><div><i style="--c:#2fbf5b"></i>Funcionan: <b>'+rs.ok+'</b></div><div><i style="--c:#f58220"></i>Intermitentes: <b>'+rs.intermitente+'</b></div><div><i style="--c:#d92d3a"></i>Caídos: <b>'+rs.caido+'</b></div><div><i style="--c:#8a97a8"></i>No verificables: <b>'+rs.no_verificable+'</b></div></div></div></section>';}
+ /* --- Pruebas Saber 2026: promedio por área, 3.° y 5.° --- */
+ try{if(SB&&SB.grades&&SB.grades['3']&&SB.grades['5']){var G3=SB.grades['3'],G5=SB.grades['5'],so=SB.socio||{},AR=Object.keys(G3.areas),pt=function(s,g){return so[s]&&so[s].participantes?' · '+so[s].participantes+' de '+so[s].registrados+' participaron':''};
+  var rg=function(s){var q=so[s];return q&&q.registrados?{p:Math.round(q.participantes/q.registrados*100),a:q.participantes,b:q.registrados}:null},r3=rg('3'),r5=rg('5');
+  if(r3&&r5)h+='<section class="card"><h2>Participación en Saber 2026</h2><p class="sub">Estudiantes que presentaron la prueba frente a los registrados.</p><div class="duo"><div>'+anillo(r3.p,'3.° grado','3.° grado: '+r3.p+'% participó')+'<p class="cap"><b>'+r3.a+'</b> de '+r3.b+'</p></div><div>'+anillo(r5.p,'5.° grado','5.° grado: '+r5.p+'% participó')+'<p class="cap"><b>'+r5.a+'</b> de '+r5.b+'</p></div></div></section>';
+  h+='<section class="card w2"><h2>Pruebas Saber 2026 · '+E((SB.meta||{}).sede||'')+'</h2><p class="sub">Puntaje promedio por área (escala 0–500). Aplicación del '+E((SB.meta||{}).aplicacion||'')+'.</p>'
+   +'<div class="pills"><span class="pill" style="--c:#2b7a3a">3.° · global <b>'+Math.round(G3.glob_avg)+'</b>'+pt('3')+'</span><span class="pill" style="--c:#f58220">5.° · global <b>'+Math.round(G5.glob_avg)+'</b>'+pt('5')+'</span></div><div class="dual">'
+   +AR.map(function(a){var x=G3.areas[a],y=(G5.areas||{})[a];function r(l,v,c){return '<div class="bar" style="--c:'+c+'"><div class="t"><small>'+l+'</small><small><b>'+Math.round(v)+'</b></small></div><div class="rail"><div class="fill" style="--w:'+Math.min(100,v/5).toFixed(1)+'%"></div></div></div>'}
+    return '<div class="rowd"><span class="al">'+E(a)+'</span><div>'+r('3.°',x.avg,'#2b7a3a')+(y?r('5.°',y.avg,'#f58220'):'')+'</div></div>'}).join('')+'</div></section>';
+  var P=SB.progress5;if(P&&P.glob_avg&&P.order){var pts=P.order.map(function(k){return{e:'Punto '+k,v:P.glob_avg[k]}}).filter(function(x){return x.v!=null});
+   if(pts.length>1)h+='<section class="card w2"><h2>Avance de 5.° durante el año</h2><p class="sub">Promedio global en cada aplicación (Punto A → Punto '+P.order[P.order.length-1]+')'+(P.AD_up?' · '+P.AD_up+' estudiantes subieron 10 o más puntos.':'')+'</p>'+linea(pts)+'</section>';}}}catch(e){}
  var mt=mn.matricula||{},ps=mt.por_sede||[],pn=mt.por_nivel||[];
  h+='<section class="card"><h2>Matrícula '+(mt.anio||'')+'</h2><p class="sub">Estudiantes por sede y nivel (datos oficiales).</p>'+((ps.length||pn.length)?barras((ps.length?ps:pn).map(function(x,i){return{l:x.n,v:x.v,c:COL[i%5],s:fmt(x.v)}}),Math.max.apply(null,(ps.length?ps:pn).map(function(x){return x.v}))):pend('Pendiente de datos oficiales','Rectoría puede cargarlos en <code>datos/cifras-manual.json</code> y la gráfica aparece sola.'))+'</section>';
  var ic=(mn.icfes||{}).serie||[];
