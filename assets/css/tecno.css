@@ -1,0 +1,82 @@
+/* ColBolívar · tecno.css — capa de diseño "tecnológico y profesional"
+   Se carga DESPUÉS del CSS propio de cada página: solo suma y refina, no reemplaza. */
+
+/* ============ 1. SISTEMA DE DISEÑO (variables) ============ */
+:root{
+  --tc-azul:#0b1f3f;          /* azul profundo */
+  --tc-azul-2:#12306e;        /* azul institucional */
+  --tc-cian:#00b8d9;          /* acento tecnológico */
+  --tc-verde:#14652d;         /* verde ColBolívar */
+  --tc-oro:#f5a01f;
+  --tc-radio:16px;
+  --tc-sombra-1:0 1px 2px rgba(11,31,63,.08),0 4px 14px rgba(11,31,63,.07);
+  --tc-sombra-2:0 2px 4px rgba(11,31,63,.10),0 14px 30px rgba(11,31,63,.14);
+  --tc-ease:cubic-bezier(.2,.7,.2,1);
+}
+
+/* ============ 2. REFINAMIENTOS (modo claro y oscuro) ============ */
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+::selection{background:var(--tc-cian);color:#04121f}
+:focus-visible{outline-color:var(--tc-cian)!important}
+
+/* barra de desplazamiento fina */
+*{scrollbar-width:thin;scrollbar-color:#7b93b3 transparent}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:#7b93b3;border-radius:10px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:var(--tc-cian);background-clip:padding-box;border:2px solid transparent}
+
+/* tarjetas: elevación suave al pasar el cursor (usa "translate", no choca con .rv) */
+.hc1,.sd,.carta,.cp,.hoja,.svc,.fbcd,.cf4>*,.tile{transition:translate .25s var(--tc-ease),box-shadow .25s var(--tc-ease),filter .25s}
+@media(hover:hover){
+  .hc1:hover,.sd:hover,.hoja:hover,.svc:hover,.fbcd:hover,.tile:hover{translate:0 -4px;box-shadow:var(--tc-sombra-2)}
+}
+
+/* barra de progreso de lectura */
+.tc-progreso{position:fixed;left:0;top:0;width:100%;height:3px;z-index:2147483000;transform-origin:0 50%;transform:scaleX(0);
+  background:linear-gradient(90deg,var(--tc-cian),var(--tc-verde) 55%,var(--tc-oro));box-shadow:0 0 10px rgba(0,184,217,.55);pointer-events:none}
+
+/* botón de tema */
+.tc-tema{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px));z-index:2147482000;
+  width:42px;height:42px;display:grid;place-items:center;padding:0;border-radius:50%;cursor:pointer;
+  color:#e8f6ff;background:rgba(11,31,63,.78);border:1px solid rgba(255,255,255,.28);
+  -webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);
+  box-shadow:0 6px 20px rgba(0,0,0,.28);transition:transform .2s var(--tc-ease),background .2s,box-shadow .2s}
+.tc-tema:hover{transform:scale(1.08);background:rgba(18,48,110,.92);box-shadow:0 0 0 3px rgba(0,184,217,.45),0 6px 20px rgba(0,0,0,.3)}
+.tc-tema:active{transform:scale(.94)}
+.tc-tema svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tc-tema .sol{display:none}
+html[data-theme="oscuro"] .tc-tema .sol{display:block}
+html[data-theme="oscuro"] .tc-tema .luna{display:none}
+
+/* dock inferior: cristal con borde cian */
+.cbd{border:1px solid rgba(0,184,217,.35)!important;box-shadow:0 10px 30px rgba(11,31,63,.28),0 0 0 1px rgba(255,255,255,.6) inset!important}
+
+/* botón de tema dentro del dock */
+.cbd .tc-dock-tema .tc-ico{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;margin:2px 0 1px;
+  background:linear-gradient(145deg,var(--tc-azul-2),var(--tc-azul));color:#e8f6ff;box-shadow:0 2px 6px rgba(11,31,63,.35),0 0 0 2px rgba(0,184,217,.5)}
+.cbd .tc-dock-tema svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tc-dock-tema .sol{display:none}
+html[data-theme="oscuro"] .tc-dock-tema .sol{display:block}
+html[data-theme="oscuro"] .tc-dock-tema .luna{display:none}
+
+/* transición suave al cambiar de tema */
+html.tc-cambio,html.tc-cambio *{transition:background-color .35s,border-color .35s,color .35s!important}
+
+@media(prefers-reduced-motion:reduce){
+  .hc1,.sd,.carta,.cp,.hoja,.svc,.fbcd,.tile,.tc-tema{transition:none!important}
+  .hc1:hover,.sd:hover,.hoja:hover,.svc:hover,.fbcd:hover,.tile:hover{translate:none}
+}
+@media print{.tc-tema,.tc-progreso{display:none!important}}
+
+/* ============ 3. MODO OSCURO ============
+   Técnica: se invierte el lienzo (invert + hue-rotate 180°, que conserva los tonos)
+   y se "re-invierte" lo que debe verse tal cual: fotos, íconos, encabezado y botones de marca. */
+html[data-theme="oscuro"]{color-scheme:dark;filter:invert(1) hue-rotate(180deg)}
+html[data-theme="oscuro"] body{background:#e4edfd!important}   /* tras el filtro = #0b1424 */
+
+html[data-theme="oscuro"] :is(
+  .tc-keep,img,video,canvas,iframe,picture,.uix,.ic,.hero,.stage,.app,.apb,.stripe,.tit,.cifras,.radio,.fbw,
+  .cta,.hc a,.ctl a,.ctl button,.rbt,.svc .go,.lkc,.rgo,.fbk a,.pil span,.carta .tb button[aria-selected=true]
+):not(:is(.hero,.stage,.app,.apb,.cifras,.radio,.fbw,.tit,.tc-keep,.stripe,.cta,.ctl,.rbt) *){
+  filter:invert(1) hue-rotate(180deg)
+}
