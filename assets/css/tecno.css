@@ -102,6 +102,69 @@ html.tc-cambio,html.tc-cambio *{transition:background-color .35s,border-color .3
 main>.grid>.card{transition:translate .25s var(--tc-ease),box-shadow .25s var(--tc-ease)}
 @media(hover:hover){.kpis .kpi:hover,main>.grid>.card:hover{translate:0 -3px;box-shadow:var(--tc-sombra-2)}}
 
+/* ============ 2c. NAVEGACIÓN INTELIGENTE ============ */
+/* paleta de comandos (Ctrl/⌘ + K) */
+.tc-pal{position:fixed;inset:0;z-index:2147483200;display:flex;justify-content:center;align-items:flex-start;padding:min(14vh,110px) 12px 12px;
+  background:rgba(4,12,28,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .16s;font:16px/1.4 "IBM Plex Sans",system-ui,sans-serif}
+.tc-pal[hidden]{display:none}.tc-pal.on{opacity:1}
+.tc-pc{width:min(640px,100%);max-height:min(70vh,560px);display:flex;flex-direction:column;border-radius:18px;overflow:hidden;color:#e6f1ff;
+  background:linear-gradient(160deg,#0f2447,#0b1a33);border:1px solid rgba(0,184,217,.45);box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.05) inset;
+  transform:translateY(-8px) scale(.98);transition:transform .18s var(--tc-ease)}
+.tc-pal.on .tc-pc{transform:none}
+.tc-pi{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.12)}
+.tc-pi svg{width:22px;height:22px;flex:none;fill:none;stroke:#7fe6ff;stroke-width:2;stroke-linecap:round}
+.tc-pi input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font:500 1.05rem "IBM Plex Sans",system-ui,sans-serif}
+.tc-pi input::placeholder{color:#8fa6c6}
+.tc-pc kbd{font:600 .72rem "IBM Plex Sans",system-ui,sans-serif;padding:.15em .5em;border-radius:6px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#bcd3f2}
+#tcpl{list-style:none;margin:0;padding:6px;overflow:auto;overscroll-behavior:contain}
+.tc-pg{padding:10px 12px 4px;font:700 .72rem "IBM Plex Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#7fe6ff}
+#tcpl [role=option]{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;cursor:pointer;border:1px solid transparent}
+#tcpl [role=option][aria-selected=true]{background:rgba(0,184,217,.16);border-color:rgba(0,184,217,.55)}
+.tc-pt{flex:1;min-width:0;display:flex;flex-direction:column}
+.tc-pt b{font-weight:600;color:#fff}.tc-pt em{font-style:normal;margin-left:8px;font-size:.7rem;padding:.1em .6em;border-radius:99px;background:#f5a01f;color:#2b1a00;font-weight:700;vertical-align:middle}
+.tc-pt small{color:#9fb6d6;font-size:.84rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tc-pk{color:#7fe6ff;font-size:1.1rem;flex:none}
+.tc-pv{padding:18px;text-align:center;color:#9fb6d6}
+.tc-pf{display:flex;gap:16px;flex-wrap:wrap;padding:9px 16px;border-top:1px solid rgba(255,255,255,.12);font-size:.78rem;color:#9fb6d6}
+.tc-pf kbd{margin-right:3px}
+@media(max-width:560px){.tc-pf{display:none}.tc-pi input{font-size:1rem}}
+html.tc-pal-on{overflow:hidden}
+@media(prefers-reduced-motion:reduce){.tc-pal,.tc-pc{transition:none}}
+
+/* migas de pan */
+.tc-migas{max-width:1240px;margin:0 auto;padding:10px clamp(14px,3vw,30px) 0;font:600 .86rem "IBM Plex Sans",system-ui,sans-serif}
+.tc-migas ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:2px 0}
+.tc-migas li{display:flex;align-items:center;color:#4a5b50}
+.tc-migas li+li:before{content:"›";margin:0 .55em;color:var(--tc-cian);font-weight:800}
+.tc-migas a{color:#14652d;text-decoration:none;padding:.25em .6em;border-radius:99px;background:rgba(20,101,45,.09);border:1px solid rgba(20,101,45,.18);transition:background .2s}
+.tc-migas a:hover{background:rgba(0,184,217,.18);border-color:var(--tc-cian)}
+.tc-migas [aria-current]{color:#0b1f3f;font-weight:700}
+@media print{.tc-migas,.tc-pal{display:none!important}}
+
+/* tarjetas por rol (portada) */
+.tc-roles{margin:1.6em 0 1.2em}.tc-roles[hidden]{display:none}
+.tc-rh h2{margin:0;font:800 clamp(1.3rem,3.2vw,1.8rem)/1.15 Sora,"IBM Plex Sans",sans-serif;color:#0b2a14}
+.tc-rh p{margin:.3em 0 .9em;color:#4a5b50}
+.tc-rtabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tc-rtabs button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border-radius:14px;cursor:pointer;
+  font:700 .95rem "IBM Plex Sans",system-ui,sans-serif;color:#0b1f3f;background:#fff;border:1.5px solid rgba(11,31,63,.16);box-shadow:var(--tc-sombra-1);
+  transition:translate .2s var(--tc-ease),box-shadow .2s,background .2s,color .2s,border-color .2s}
+.tc-rtabs svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media(hover:hover){.tc-rtabs button:hover{translate:0 -3px;box-shadow:var(--tc-sombra-2);border-color:var(--tc-cian)}}
+.tc-rtabs button[aria-selected=true]{color:#fff;background:linear-gradient(145deg,#12306e,#0b1f3f);border-color:var(--tc-cian);box-shadow:0 0 0 3px rgba(0,184,217,.28),var(--tc-sombra-2)}
+.tc-rtabs button:focus-visible{outline:3px solid var(--tc-cian);outline-offset:2px}
+.tc-rp{margin-top:12px;padding:14px;border-radius:var(--tc-radio);background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(238,246,250,.92));border:1px solid rgba(0,184,217,.35);box-shadow:var(--tc-sombra-1)}
+.tc-rd{margin:0 0 10px;color:#3a4d44;font-weight:600}
+.tc-rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.tc-rg a{position:relative;display:flex;flex-direction:column;gap:2px;padding:12px 34px 12px 14px;border-radius:12px;text-decoration:none;background:#fff;border:1px solid rgba(11,31,63,.13);
+  border-left:4px solid var(--tc-cian);transition:translate .2s var(--tc-ease),box-shadow .2s,border-color .2s}
+@media(hover:hover){.tc-rg a:hover{translate:0 -3px;box-shadow:var(--tc-sombra-2);border-left-color:var(--tc-verde)}}
+.tc-rg b{color:#0b1f3f;font-weight:700}.tc-rg small{color:#5a6b62}
+.tc-rg em{font-style:normal;margin-left:6px;font-size:.66rem;padding:.1em .55em;border-radius:99px;background:#f5a01f;color:#2b1a00;font-weight:700;vertical-align:middle}
+.tc-rg i{position:absolute;right:12px;top:50%;translate:0 -50%;font-style:normal;color:var(--tc-cian);font-weight:800;transition:translate .2s}
+.tc-rg a:hover i{translate:3px -50%}
+@media(max-width:520px){.tc-rtabs{gap:6px}.tc-rtabs button{padding:10px 2px;font-size:.82rem}.tc-rtabs svg{width:24px;height:24px}}
+
 /* ============ 3. MODO OSCURO ============
    Técnica: se invierte el lienzo (invert + hue-rotate 180°, que conserva los tonos)
    y se "re-invierte" lo que debe verse tal cual: fotos, íconos, encabezado y botones de marca. */

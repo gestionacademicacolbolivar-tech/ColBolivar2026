@@ -58,7 +58,9 @@
       if (document.querySelector('.cbd') || intentos > 8) { clearInterval(espera); montar(); }
     }, 250);
 
-    /* 3. Barra de progreso de lectura */
+    /* 3. Barra de progreso de lectura (solo si la página no trae la suya: nav.js crea .cbp) */
+    setTimeout(function () {
+      if (document.querySelector('.cbp')) return;
     var p = document.createElement('div');
     p.className = 'tc-progreso tc-keep'; p.setAttribute('aria-hidden', 'true');
     document.body.appendChild(p);
@@ -70,6 +72,7 @@
     }
     addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(medir); } }, { passive: true });
     medir();
+    }, 2200);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', listo); else listo();
