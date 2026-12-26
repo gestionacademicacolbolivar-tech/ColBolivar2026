@@ -1,4 +1,4 @@
-const C='colbolivar-v27',PDF='cb-pdf';
+const C='colbolivar-v28',PDF='cb-pdf';
 const CORE=['./','./index.html','./datos/hoy-data.js','./datos/cumpleanos-data.js','./favicon.ico','./assets/img/escudo.webp','./assets/icons/icon-192.png','./assets/icons/icon-512.png','./manifest.webmanifest','./assets/img/portada/nuevo/fondo-esmeralda.webp','./assets/css/ui.css','./assets/css/tecno.css','./assets/js/tema.js','./assets/js/tablero-vivo.js','./assets/js/navegacion.js','./assets/js/roles.js','./datos/cifras-auto.json','./datos/estado-enlaces.json','./assets/js/nav.js','./assets/js/tablero.js','./datos/hoy-auto.json','./PROCESOS.html','./autoevaluacion.html','./datos/autoevaluacion-guia34.json','./datos/autoevaluacion-config.json','./procesos/procesos.json','./aria-kb.js','./aria-autoeval.js','./aria-conocimiento/base-colegio.json','./assets/img/ui-nav.webp','./assets/img/ui-docs.webp','./assets/img/46b47eb28f.webp','./aria-docs.js','./aria-faq.js','./aria-widget.html','./visor.html','./datos/respuestas-docentes.json','./aria-buscar.js','./indice-parrafos.json'];
 const CACHEABLE=/\.(html|js|css|webp|png|jpe?g|svg|json|webmanifest)$|\/$/i;
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>Promise.all(CORE.map(u=>c.add(u).catch(()=>{})))))});
@@ -13,7 +13,15 @@ self.addEventListener('fetch',e=>{
  if(/\/documentos\/.*(Manual de convivencia|GA-D1_MANUAL_SIEE).*\.pdf$/i.test(decodeURIComponent(u.pathname))){ // los dos manuales más consultados: se guardan al abrirlos y quedan disponibles sin internet
   e.respondWith(caches.open(PDF).then(c=>c.match(r).then(h=>{const n=fetch(r).then(x=>{if(x.ok)c.put(r,x.clone());return x}).catch(()=>h||Response.error());return h||n})));return}
  if(!CACHEABLE.test(u.pathname))return; // PDF y audio no se guardan: pesan mucho
- e.respondWith(fetch(r).then(x=>{if(x.ok){const k=x.clone();caches.open(C).then(c=>c.put(r,k))}return x}).catch(()=>caches.match(r).then(h=>h||(r.mode==='navigate'?caches.match('./index.html'):Response.error()))));
+ const red=fetch(r).then(x=>{if(x.ok){const k=x.clone();caches.open(C).then(c=>c.put(r,k))}return x});
+ e.waitUntil(red.catch(()=>{}));
+ if(/\.(css|js)$/i.test(u.pathname)&&!/\/datos\//.test(u.pathname)){ // estilos y scripts: lo guardado al instante; se actualiza para la próxima visita
+  e.respondWith(caches.match(r).then(h=>h||red));return}
+ // páginas y datos: la red primero, pero si tarda más de 3 s se muestra la copia guardada
+ e.respondWith(new Promise((ok,mal)=>{
+  const t=setTimeout(()=>caches.match(r).then(h=>{if(h)ok(h)}),3000);
+  red.then(x=>{clearTimeout(t);ok(x)},()=>{clearTimeout(t);caches.match(r).then(h=>h||(r.mode==='navigate'?caches.match('./index.html'):Response.error())).then(ok,mal)});
+ }));
 });
 
 /* ---- Avisos al celular (PWA) ---- */

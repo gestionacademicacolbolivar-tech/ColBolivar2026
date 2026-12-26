@@ -66,7 +66,10 @@
   }
 
   function calcular(q) {
-    var todo = SITIO.concat(acciones()), qs = norm(q).split(/\s+/).filter(Boolean), out;
+    var todo = SITIO.concat(acciones()), qs = norm(q).replace(/[¿?¡!.,;:]/g, ' ').split(/\s+/).filter(Boolean), out;
+    /* lenguaje natural: "quiero ver las notas de mi hijo" → "notas hijo" */
+    var utiles = qs.filter(function (w) { return !/^(quiero|necesito|deseo|ver|abrir|ir|consultar|buscar|donde|esta|estan|como|que|cuando|cual|puedo|hago|el|la|los|las|un|una|de|del|al|a|en|mi|mis|para|por|y|o|me|se|es|son)$/.test(w); });
+    if (utiles.length) qs = utiles;
     if (!qs.length) {
       var rec = recientes().map(function (t) { return SITIO.filter(function (x) { return x.t === t; })[0]; }).filter(Boolean);
       var sug = ['Documentos institucionales', 'Calendario', 'Cartelera', 'Modo estudio', 'Colegio en cifras'].map(function (t) { return SITIO.filter(function (x) { return x.t === t; })[0]; });
@@ -78,6 +81,15 @@
     }
     out = todo.map(function (it) { return { it: it, s: puntuar(it, qs) }; }).filter(function (x) { return x.s > 0; })
       .sort(function (a, b) { return b.s - a.s; }).slice(0, 8).map(function (x) { return { it: x.it, g: x.it.accion ? 'Acciones' : 'Páginas' }; });
+    if (!out.length) { /* ninguna página tiene todas las palabras: mostrar las que tengan alguna */
+      out = SITIO.map(function (it) { return { it: it, s: qs.reduce(function (n, w) { return n + (w.length > 2 ? puntuar(it, [w]) : 0); }, 0) }; })
+        .filter(function (x) { return x.s > 0; }).sort(function (a, b) { return b.s - a.s; }).slice(0, 5).map(function (x) { return { it: x.it, g: 'Quizá buscas' }; });
+    }
+    if (window.ariaPreguntar) {
+      var txt = q.trim(), aria = { it: { t: 'Preguntar a ARIA: «' + txt + '»', d: 'La asistente virtual te responde', o: {}, accion: true, act: function () { window.ariaPreguntar(txt); } }, g: 'Asistente' };
+      /* si es una pregunta, ARIA va de primera */
+      if (/\?|^\s*(como|que|cuando|cual|cuanto|donde|quien|puedo|por que)\b/.test(norm(txt))) out.unshift(aria); else out.push(aria);
+    }
     out.push({ it: { t: 'Buscar «' + q.trim() + '» en documentos y servicios', d: 'Abre el buscador completo de la portada', u: 'index.html?q=' + encodeURIComponent(q.trim()) + '#servicios', o: {}, buscar: 1 }, g: 'Más resultados' });
     return out;
   }
@@ -118,12 +130,23 @@
     pal = document.createElement('div'); pal.className = 'tc-pal tc-keep'; pal.hidden = true;
     pal.innerHTML = '<div class="tc-pc" role="dialog" aria-modal="true" aria-label="Buscar en el portal">' +
       '<div class="tc-pi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>' +
-      '<input type="text" role="combobox" aria-expanded="true" aria-controls="tcpl" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="¿A dónde quieres ir?  Ej: manual de convivencia, calendario…" aria-label="Buscar en el portal"><kbd>Esc</kbd></div>' +
+      '<input type="text" role="combobox" aria-expanded="true" aria-controls="tcpl" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="¿A dónde quieres ir?  Ej: manual de convivencia, calendario…" aria-label="Buscar en el portal"><button type="button" class="tc-voz" hidden aria-label="Buscar hablando" style="background:none;border:0;cursor:pointer;font-size:20px;min-width:40px;min-height:40px">🎤</button><kbd>Esc</kbd></div>' +
       '<ul id="tcpl" role="listbox" aria-label="Resultados"></ul>' +
       '<div class="tc-pf"><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>↵</kbd> abrir</span><span><kbd>Esc</kbd> cerrar</span></div></div>';
     document.body.appendChild(pal);
     input = pal.querySelector('input'); list = pal.querySelector('ul');
     input.addEventListener('input', function () { sel = 0; pintar(); });
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition, voz = pal.querySelector('.tc-voz');
+    if (SR) {
+      voz.hidden = false;
+      voz.addEventListener('click', function () {
+        var r = new SR(); r.lang = 'es-CO';
+        r.onresult = function (e) { input.value = e.results[0][0].transcript; sel = 0; pintar(); input.focus(); };
+        r.onerror = function () { voz.textContent = '🎤'; input.placeholder = 'No pude escucharte. Escribe tu búsqueda.'; };
+        r.onend = function () { voz.textContent = '🎤'; };
+        voz.textContent = '🔴'; try { r.start(); } catch (e) { voz.textContent = '🎤'; }
+      });
+    }
     input.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowDown') { e.preventDefault(); marcar(sel + 1, true); }
       else if (e.key === 'ArrowUp') { e.preventDefault(); marcar(sel - 1, true); }
