@@ -31,10 +31,11 @@ td,th{border:1px solid #333;padding:5px;vertical-align:top;text-align:left}th{ba
 <label>Otros temas, uno por línea<textarea id="otros" rows="3"></textarea></label>
 <label>Meta del periodo (opcional)<textarea id="meta" rows="2"></textarea></label>
 <button id="crear">Crear planeación</button></section>
-<section class="np" id="ia" hidden><h3>3. Mejorar con IA (opcional)</h3>
-<p>Copia la instrucción, pégala en la IA que uses, y pega aquí su respuesta. No incluyas datos de estudiantes.</p>
-<button id="pplan">Copiar instrucción de planeación</button><button id="pexa">Copiar instrucción de examen</button>
-<textarea id="resp" rows="3" placeholder="Pega aquí la respuesta de la IA para la planeación"></textarea><button id="aplicar">Poner en la tabla</button></section>
+<section class="np"><details><summary>Usar Claude en lugar de la IA del colegio (opcional)</summary>
+<p>Pega una clave de la API de Claude (se cobra aparte de la suscripción de claude.ai). No se guarda: se borra al cerrar la página.</p>
+<input id="clave" type="password" autocomplete="off" placeholder="sk-ant-…"></details>
+<p>La IA recibe materia, grado, temas y meta. No escribas datos de estudiantes.</p>
+<button id="otra" hidden>Volver a generar con IA</button><button id="pexa" hidden>Copiar instrucción de examen</button></section>
 <section id="salida" hidden><div class="np"><button class="v" id="word">Descargar Word</button><button class="v" onclick="print()">Guardar como PDF</button><p id="msg" role="status">Para PDF, elige «Guardar como PDF» en la ventana de impresión.</p></div>
 <div id="hoja"></div></section>
 </main>
@@ -62,13 +63,42 @@ $('crear').onclick=()=>{
  '<h2>Secuencia semanal</h2>'+tabla(sem,COLS)+
  '<h2>Evaluación</h2>'+tabla([['Cognitivo (saber)',''],['Procedimental (hacer)',''],['Actitudinal (ser)','']],['Dimensión','Criterios, instrumentos y porcentaje'])+
  '<h2>Firmas</h2>'+tabla([['\n\n','',''],['Docente','Coordinación académica','Rectoría']]);
- $('salida').hidden=$('ia').hidden=false;$('salida').scrollIntoView({behavior:'smooth'})};
+ $('salida').hidden=$('otra').hidden=$('pexa').hidden=false;$('salida').scrollIntoView({behavior:'smooth'});generar()};
 const copiar=t=>navigator.clipboard.writeText(t).then(()=>alert('Instrucción copiada.'),()=>prompt('Copia este texto:',t));
 const base=()=>`${$('materia').value}, grado ${$('grado').value}, Colegio en Cúcuta (Colombia). Temas: ${elegidos().join('; ')}.`;
-$('pplan').onclick=()=>copiar(`Eres experto en currículo colombiano. Planeación de ${$('nsem').value} semanas, ${$('horas').value} horas semanales. ${base()} Responde solo con un arreglo JSON, un objeto por semana, con las claves: tema, meta, inicio, desarrollo, cierre, evaluacion, recursos. No inventes números de DBA.`);
 $('pexa').onclick=()=>copiar(`Crea un examen tipo Saber de 10 preguntas de selección múltiple (A-D) para ${base()} Cada pregunta con un contexto corto. Al final, clave de respuestas y explicación en hoja aparte.`);
-$('aplicar').onclick=()=>{try{const s=$('resp').value,a=JSON.parse(s.slice(s.indexOf('['),s.lastIndexOf(']')+1)),filas=$('hoja').querySelector('thead').parentNode.tBodies[0].rows;
- a.slice(0,filas.length).forEach((o,i)=>['tema','meta','inicio','desarrollo','cierre','evaluacion','recursos'].forEach((k,j)=>{if(o[k])filas[i].cells[j+1].textContent=o[k]}));$('msg').textContent='Tabla actualizada. Revisa el contenido antes de entregarlo.'}catch(e){alert('No reconocí la respuesta. Pide a la IA que responda solo con el JSON.')}};
+const CLAVES=['tema','meta','inicio','desarrollo','cierre','evaluacion','recursos'];
+async function pedirIA(texto){
+ const k=$('clave').value.trim();
+ if(k){const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-6',max_tokens:16000,messages:[{role:'user',content:texto}]})});
+  if(!r.ok)throw new Error('Claude respondió con el error '+r.status+'. Revisa la clave y el saldo.');
+  return(await r.json()).content.filter(c=>c.type==='text').map(c=>c.text).join('')}
+ /* sin clave propia: la misma IA (Gemini) que usa ARIA */
+ const w=await(await fetch('aria-widget.html')).text(),g=(w.match(/ARIA_CLAVE_GEMINI\s*=\s*'([^']+)'/)||[])[1];
+ const modelos=((w.match(/GEMINI_MODELOS\s*=\s*\[([^\]]+)\]/)||[])[1]||'').match(/[\w.-]+/g)||[];
+ let estado='sin configurar';
+ for(const m of g?modelos:[]){
+  const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':g},body:JSON.stringify({contents:[{parts:[{text:texto}]}],generationConfig:{responseMimeType:'application/json'}})});
+  if(r.ok)return(await r.json()).candidates[0].content.parts.filter(p=>!p.thought).map(p=>p.text||'').join('');
+  estado=r.status}
+ throw new Error('La IA del colegio no está disponible ('+estado+'). Intenta en unos minutos o usa una clave de Claude.')}
+async function generar(){
+ const hoja=$('hoja'),tablas=hoja.querySelectorAll('table'),filas=hoja.querySelector('thead').parentNode.tBodies[0].rows,n=filas.length;
+ const bloquear=v=>['word','crear','otra'].forEach(i=>$(i).disabled=v);
+ bloquear(true);$('msg').textContent='La IA está escribiendo tu planeación. Puede tardar un minuto; espera antes de descargar.';
+ try{
+  const t=await pedirIA(`Eres un experto en diseño curricular colombiano (MEN, Estándares Básicos de Competencias, DBA, Decreto 1290). Escribe en español una planeación de ${n} semanas, ${$('horas').value} horas semanales, periodo ${$('periodo').value}. ${base()} ${$('meta').value?'Meta del docente: '+$('meta').value:''}
+Cada semana debe ser distinta y progresar en dificultad, incluso si repite tema: subtema específico, meta medible, actividades concretas con tiempos en minutos, ejemplos con cifras o textos reales y situaciones de Cúcuta, evaluación con criterio observable y recursos precisos. La última semana incluye repaso y evaluación del periodo. No inventes números de DBA ni citas.
+Responde solo con JSON: {"meta":"","estandares":"","cognitivo":"criterios, instrumentos y porcentaje","procedimental":"","actitudinal":"","semanas":[{"tema":"","meta":"","inicio":"","desarrollo":"","cierre":"","evaluacion":"","recursos":""}]}`);
+  const d=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));
+  if(!Array.isArray(d.semanas)||d.semanas.length<n)throw new Error('La IA entregó la planeación incompleta. Pulsa «Volver a generar».');
+  [...filas].forEach((f,i)=>CLAVES.forEach((k,j)=>{if(d.semanas[i][k])f.cells[j+1].textContent=d.semanas[i][k]}));
+  const celda=(tb,i,v)=>{if(v)tb.rows[i].cells[1].textContent=v},est=tablas[2],ev=hoja.querySelectorAll('thead')[1].parentNode.tBodies[0];
+  celda(est,0,d.meta);celda(est,1,d.estandares);['cognitivo','procedimental','actitudinal'].forEach((k,i)=>celda(ev,i,d[k]));
+  $('msg').textContent='Planeación escrita con IA. Revísala y corrige lo que haga falta antes de entregarla.';
+ }catch(e){console.error(e);$('msg').textContent='La IA no pudo completar la planeación: '+e.message+' Lo que ves es solo la plantilla.'}
+ bloquear(false)}
+$('otra').onclick=generar;
 const png=async src=>{const i=new Image();i.src=src;await i.decode();const c=document.createElement('canvas');c.width=i.width;c.height=i.height;c.getContext('2d').drawImage(i,0,0);const b=await new Promise(r=>c.toBlob(r));return{data:await b.arrayBuffer(),p:i.width/i.height}};
 $('word').onclick=async()=>{try{
  const D=docx,W=14400,P=(t,o={})=>String(t).split('\n').map(l=>new D.Paragraph({alignment:o.al,children:[new D.TextRun({text:l,bold:o.b,size:o.s||17,font:'Arial'})]}));
