@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planeador 2027 · ColBolívar</title>
+<style>
+:root{--az:#12306e;--ve:#0b7a53;--f:#eef2f7}*{box-sizing:border-box}
+body{margin:0;background:var(--f);color:#14213d;font:16px/1.45 system-ui,sans-serif}
+header,main{max-width:1100px;margin:auto;padding:16px}header h1{margin:0;color:var(--az)}header a{color:var(--az)}
+section{background:#fff;border:1px solid #d5ddea;border-radius:12px;padding:16px;margin-bottom:14px}h3{margin:0 0 10px;color:var(--az)}
+.g{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}label{font-weight:600;font-size:14px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #aab6cc;border-radius:8px;font:inherit;margin-top:3px}
+#temas label{display:block;font-weight:400;padding:4px 0}#temas input{width:auto;margin-right:8px}
+button{background:var(--az);color:#fff;border:0;border-radius:8px;padding:12px 18px;font:600 15px system-ui;cursor:pointer;margin:4px 4px 0 0}button.v{background:var(--ve)}
+#hoja{overflow-x:auto;color:#000;font:13px Arial,sans-serif}table{border-collapse:collapse;width:100%;margin-bottom:12px}
+td,th{border:1px solid #333;padding:5px;vertical-align:top;text-align:left}th{background:#dcefe5}#hoja h2{font-size:15px;color:var(--az)}
+.memb td{text-align:center;vertical-align:middle;font-weight:700}.memb img{height:62px}
+@page{size:letter landscape;margin:10mm}
+@media print{body{background:#fff}header,.np{display:none}main{max-width:none;padding:0}section{border:0;padding:0}#hoja{overflow:visible}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}tr{break-inside:avoid}}
+</style></head><body>
+<header><a href="index.html">Volver al portal</a><h1>Planeador académico 2027</h1>
+<p>Llena tus datos, elige los temas, revisa la hoja y descárgala. Puedes corregir cualquier celda haciendo clic en ella.</p></header>
+<main>
+<section class="np"><h3>1. Tus datos</h3><div class="g">
+<label>Docente<input id="docente" placeholder="Nombre completo"></label>
+<label>Grado<select id="grado"></select></label><label>Materia<select id="materia"></select></label>
+<label>Grupos<input id="grupos" placeholder="Ej. 6-1, 6-2"></label>
+<label>Periodo<select id="periodo"><option>1<option>2<option>3<option>4</select></label>
+<label>Año<input id="anio" type="number" value="2027"></label>
+<label>Horas por semana<input id="horas" type="number" value="4" min="1"></label>
+<label>Semanas<input id="nsem" type="number" value="9" min="1" max="12"></label>
+<label>Segundo logo (opcional)<input id="logo" type="file" accept="image/png,image/jpeg"></label></div></section>
+<section class="np"><h3>2. Contenidos</h3><div id="temas"></div>
+<label>Otros temas, uno por línea<textarea id="otros" rows="3"></textarea></label>
+<label>Meta del periodo (opcional)<textarea id="meta" rows="2"></textarea></label>
+<button id="crear">Crear planeación</button></section>
+<section class="np" id="ia" hidden><h3>3. Mejorar con IA (opcional)</h3>
+<p>Copia la instrucción, pégala en la IA que uses, y pega aquí su respuesta. No incluyas datos de estudiantes.</p>
+<button id="pplan">Copiar instrucción de planeación</button><button id="pexa">Copiar instrucción de examen</button>
+<textarea id="resp" rows="3" placeholder="Pega aquí la respuesta de la IA para la planeación"></textarea><button id="aplicar">Poner en la tabla</button></section>
+<section id="salida" hidden><div class="np"><button class="v" id="word">Descargar Word</button><button class="v" onclick="print()">Guardar como PDF</button><p id="msg" role="status">Para PDF, elige «Guardar como PDF» en la ventana de impresión.</p></div>
+<div id="hoja"></div></section>
+</main>
+<script src="assets/vendor/docx.umd.js"></script>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let K,logo2='';const campos=['docente','grupos','anio','horas','nsem','otros','meta'];
+const banda=g=>g==='Transición'?g:g<=3?'1-3':g<=5?'4-5':g<=9?'6-9':'10-11';
+function materias(){const l=K.bandas[banda($('grado').value)];$('materia').innerHTML=l.map(m=>`<option>${esc(m)}`).join('');temas()}
+function temas(){const l=(K.temas[K.familias[$('materia').value]]||{})[$('grado').value]||[];$('temas').innerHTML=l.length?'<p>Temas sugeridos (verifícalos con tu plan de área):</p>'+l.map(t=>`<label><input type="checkbox" value="${esc(t)}">${esc(t)}</label>`).join(''):'<p>No hay temas sugeridos. Escríbelos abajo.</p>'}
+fetch('datos/planeador-catalogo.json').then(r=>r.json()).then(d=>{K=d;$('grado').innerHTML=['Transición',1,2,3,4,5,6,7,8,9,10,11].map(g=>`<option>${g}`).join('');
+ try{const s=JSON.parse(localStorage.getItem('cbplan')||'{}');campos.forEach(c=>{if(s[c])$(c).value=s[c]})}catch(e){}materias()}).catch(()=>{$('temas').textContent='No se pudo cargar el catálogo. Recarga la página.'});
+$('grado').onchange=materias;$('materia').onchange=temas;
+document.addEventListener('input',()=>{try{localStorage.setItem('cbplan',JSON.stringify(Object.fromEntries(campos.map(c=>[c,$(c).value]))))}catch(e){}});
+$('logo').onchange=e=>{const f=e.target.files[0];if(!f){logo2='';return}const r=new FileReader();r.onload=()=>logo2=r.result;r.readAsDataURL(f)};
+const elegidos=()=>[...document.querySelectorAll('#temas :checked')].map(x=>x.value).concat($('otros').value.split('\n').map(x=>x.trim()).filter(Boolean));
+const COLS=['Semana','Tema','Meta de aprendizaje','Inicio','Desarrollo','Cierre','Evaluación','Recursos'];
+const tabla=(filas,cab,cls='')=>`<table class="${cls}">${cab?'<thead><tr>'+cab.map(c=>`<th>${c}</th>`).join('')+'</tr></thead>':''}<tbody>${filas.map(f=>'<tr>'+f.map(c=>`<td contenteditable>${esc(c)}</td>`).join('')+'</tr>').join('')}</tbody></table>`;
+$('crear').onclick=()=>{
+ const t=elegidos(),n=Math.min(12,Math.max(1,+$('nsem').value||9));if(!t.length){alert('Elige o escribe al menos un tema.');return}
+ const sem=[...Array(n)].map((_,i)=>{const x=t[Math.floor(i*t.length/n)];return[i+1,x,`Comprender y aplicar: ${x}.`,'Pregunta de saberes previos y situación del contexto.','Explicación, ejemplos y trabajo en equipo.','Socialización y ticket de salida.','Participación y taller corto.','Tablero, guía y cuaderno.']});
+ $('hoja').innerHTML=`<table class="memb"><tr><td><img src="assets/img/escudo-encabezado.png" alt="Escudo"></td><td>COLEGIO INTEGRADO SIMÓN BOLÍVAR<br>GESTIÓN ACADÉMICA<br>SEGUIMIENTO ACADÉMICO<br>PLANEACIÓN ACADÉMICA</td><td>GA-F16<br>Versión 1.0<br>04-04-2016</td>${logo2?`<td><img src="${logo2}" alt="Logo"></td>`:''}</tr></table>`+
+ '<h2>Identificación</h2>'+tabla([['Docente',$('docente').value,'Materia',$('materia').value],['Grado',$('grado').value,'Grupos',$('grupos').value],['Periodo',$('periodo').value,'Año',$('anio').value],['Horas semanales',$('horas').value,'Semanas',n]])+
+ '<h2>Estructura del periodo</h2>'+tabla([['Meta',$('meta').value||'Desarrollar las competencias asociadas a: '+t.join(', ')+'.'],['Estándares y DBA',''],['Ajustes razonables (DUA / PIAR, sin nombres)','Varias formas de presentar, participar y demostrar lo aprendido.']])+
+ '<h2>Secuencia semanal</h2>'+tabla(sem,COLS)+
+ '<h2>Evaluación</h2>'+tabla([['Cognitivo (saber)',''],['Procedimental (hacer)',''],['Actitudinal (ser)','']],['Dimensión','Criterios, instrumentos y porcentaje'])+
+ '<h2>Firmas</h2>'+tabla([['\n\n','',''],['Docente','Coordinación académica','Rectoría']]);
+ $('salida').hidden=$('ia').hidden=false;$('salida').scrollIntoView({behavior:'smooth'})};
+const copiar=t=>navigator.clipboard.writeText(t).then(()=>alert('Instrucción copiada.'),()=>prompt('Copia este texto:',t));
+const base=()=>`${$('materia').value}, grado ${$('grado').value}, Colegio en Cúcuta (Colombia). Temas: ${elegidos().join('; ')}.`;
+$('pplan').onclick=()=>copiar(`Eres experto en currículo colombiano. Planeación de ${$('nsem').value} semanas, ${$('horas').value} horas semanales. ${base()} Responde solo con un arreglo JSON, un objeto por semana, con las claves: tema, meta, inicio, desarrollo, cierre, evaluacion, recursos. No inventes números de DBA.`);
+$('pexa').onclick=()=>copiar(`Crea un examen tipo Saber de 10 preguntas de selección múltiple (A-D) para ${base()} Cada pregunta con un contexto corto. Al final, clave de respuestas y explicación en hoja aparte.`);
+$('aplicar').onclick=()=>{try{const s=$('resp').value,a=JSON.parse(s.slice(s.indexOf('['),s.lastIndexOf(']')+1)),filas=$('hoja').querySelector('thead').parentNode.tBodies[0].rows;
+ a.slice(0,filas.length).forEach((o,i)=>['tema','meta','inicio','desarrollo','cierre','evaluacion','recursos'].forEach((k,j)=>{if(o[k])filas[i].cells[j+1].textContent=o[k]}));$('msg').textContent='Tabla actualizada. Revisa el contenido antes de entregarlo.'}catch(e){alert('No reconocí la respuesta. Pide a la IA que responda solo con el JSON.')}};
+const png=async src=>{const i=new Image();i.src=src;await i.decode();const c=document.createElement('canvas');c.width=i.width;c.height=i.height;c.getContext('2d').drawImage(i,0,0);const b=await new Promise(r=>c.toBlob(r));return{data:await b.arrayBuffer(),p:i.width/i.height}};
+$('word').onclick=async()=>{try{
+ const D=docx,W=14400,P=(t,o={})=>String(t).split('\n').map(l=>new D.Paragraph({alignment:o.al,children:[new D.TextRun({text:l,bold:o.b,size:o.s||17,font:'Arial'})]}));
+ const T=async(el,memb)=>{const n=el.rows[0].cells.length,an=n===8?[1000,1800,2000,1900,2300,1800,1800,1800]:Array(n).fill(Math.floor(W/n));
+  return new D.Table({width:{size:W,type:'dxa'},columnWidths:an,rows:await Promise.all([...el.rows].map(async r=>new D.TableRow({tableHeader:r.parentNode.tagName==='THEAD',cantSplit:true,children:await Promise.all([...r.cells].map(async(c,j)=>{const img=c.querySelector('img');let ch;
+   if(img){const g=await png(img.src);ch=[new D.Paragraph({alignment:'center',children:[new D.ImageRun({data:g.data,transformation:{width:Math.round(55*g.p),height:55}})]})]}else ch=P(c.innerText,{b:memb||c.tagName==='TH',al:memb?'center':undefined});
+   return new D.TableCell({width:{size:an[j],type:'dxa'},shading:c.tagName==='TH'?{fill:'DCEFE5'}:undefined,margins:{left:80,right:80},children:ch})}))})))})};
+ const cuerpo=[];let cab;
+ for(const el of $('hoja').children){if(el.classList.contains('memb'))cab=await T(el,true);else if(el.tagName==='H2')cuerpo.push(...P(el.textContent,{b:true,s:22}));else cuerpo.push(await T(el),new D.Paragraph(''))}
+ const doc=new D.Document({sections:[{properties:{page:{size:{width:12240,height:15840,orientation:'landscape'},margin:{top:700,bottom:700,left:700,right:700}}},headers:{default:new D.Header({children:[cab,new D.Paragraph('')]})},children:cuerpo}]});
+ const a=document.createElement('a');a.href=URL.createObjectURL(await D.Packer.toBlob(doc));a.download=`Plan_${$('materia').value}_Grado${$('grado').value}_P${$('periodo').value}_${$('anio').value}.docx`.replace(/\s+/g,'_');a.click();$('msg').textContent='Word descargado.'
+}catch(e){console.error(e);$('msg').textContent='No se pudo crear el Word: '+e.message}};
+</script></body></html>

@@ -24,6 +24,7 @@
     ['¿Qué hago si…?', 'Rutas de atención paso a paso', 'rutas.html', 'rutas atencion que hago si protocolo ayuda'],
     ['Planes de área 2026', 'Planes por área', 'PLANES_DE_AREA.html', 'planes area plan de area malla curricular', { lock: 1 }],
     ['Documentos docentes', 'Planeación docente en Drive', 'DRIVE_PLANEACION_DOCENTE.html', 'planeacion docente drive planeador', { lock: 1 }],
+    ['Planeador 2027', 'Crea tu planeación en Word o PDF', 'planeador.html', 'planeador planeacion planear clase periodo examen docente word pdf'],
     ['Pruebas en línea', 'Pruebas con QR y calificación automática', 'pruebas.html', 'pruebas en linea qr examen evaluacion automatica'],
     ['ColBolívar Radio', 'Música y podcast', 'colbolivar-radio/', 'radio musica podcast emisora'],
     ['Notas y planillas', 'Plataforma WebColegios', 'https://www.webcolegios.com/simon/', 'notas boletin planillas webcolegios calificaciones'],
