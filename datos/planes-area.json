@@ -52,17 +52,617 @@
     {
      "nombre": "Biología y Ambiental",
      "plan": "https://drive.google.com/open?id=18ockU2nd4GhXHlpI5Sx-WNEq-hx67a2v",
-     "temas": {}
+     "temas": {
+      "3": {
+       "1": [
+        "Seres vivos y objetos inertes",
+        "Factores bióticos y abióticos",
+        "Los reinos de la naturaleza",
+        "La célula"
+       ],
+       "2": [
+        "Ciclos de vida",
+        "Las plantas y la fotosíntesis",
+        "Clasificación según alimentación"
+       ],
+       "3": [
+        "Adaptaciones de los seres vivos",
+        "Vertebrados e invertebrados",
+        "Sistemas del cuerpo humano y salud"
+       ],
+       "4": [
+        "El ecosistema",
+        "Cadenas alimenticias",
+        "Equilibrio ecológico",
+        "Conservación y reciclaje"
+       ]
+      },
+      "4": {
+       "1": [
+        "Niveles de organización",
+        "Ecosistemas",
+        "Relaciones entre especies",
+        "Cadenas y redes tróficas"
+       ],
+       "2": [
+        "La nutrición",
+        "Sistema digestivo",
+        "Sistema respiratorio",
+        "Alimentación balanceada"
+       ],
+       "3": [
+        "Sistema circulatorio",
+        "Sistema excretor",
+        "Sistema locomotor",
+        "Órganos de los sentidos"
+       ],
+       "4": [
+        "Los cinco reinos",
+        "Microorganismos",
+        "Hongos y bacterias",
+        "Problemas ambientales locales"
+       ]
+      },
+      "5": {
+       "1": [
+        "Teoría celular",
+        "Célula animal y vegetal",
+        "Organelos",
+        "De la célula al sistema"
+       ],
+       "2": [
+        "Sistema reproductor",
+        "Pubertad y adolescencia",
+        "Sistema endocrino",
+        "Sistema inmunológico"
+       ],
+       "3": [
+        "La herencia y el ADN",
+        "Adaptaciones",
+        "Evolución"
+       ],
+       "4": [
+        "Dinámica de los ecosistemas",
+        "Ciclos biogeoquímicos",
+        "Efecto invernadero",
+        "Desarrollo sostenible"
+       ]
+      },
+      "6": {
+       "1": [
+        "Teoría celular y microscopio",
+        "Estructura de la célula",
+        "Difusión y ósmosis"
+       ],
+       "2": [
+        "Tejidos, órganos y sistemas",
+        "Taxonomía y los cinco reinos"
+       ],
+       "3": [
+        "Nutrición autótrofa y heterótrofa",
+        "Respiración aerobia y anaerobia"
+       ],
+       "4": [
+        "El ecosistema",
+        "Niveles tróficos",
+        "Ciclos biogeoquímicos",
+        "Relaciones entre especies"
+       ]
+      },
+      "7": {
+       "1": [
+        "Transporte celular",
+        "Circulación en plantas",
+        "Circulación en animales y humanos"
+       ],
+       "2": [
+        "Respiración",
+        "Excreción y sistema urinario"
+       ],
+       "3": [
+        "Locomoción en los seres vivos",
+        "Sistema óseo y muscular"
+       ],
+       "4": [
+        "Redes tróficas y flujo de energía",
+        "Ciclos biogeoquímicos",
+        "Alteraciones ambientales"
+       ]
+      },
+      "8": {
+       "1": [
+        "Mitosis y meiosis",
+        "Reproducción asexual y sexual"
+       ],
+       "2": [
+        "Sistemas reproductores",
+        "Ciclo menstrual",
+        "Fecundación y embarazo",
+        "Salud sexual"
+       ],
+       "3": [
+        "Leyes de Mendel y cuadros de Punnett",
+        "ADN y ARN",
+        "Herencia humana"
+       ],
+       "4": [
+        "Sistema nervioso",
+        "Órganos de los sentidos",
+        "Sistema endocrino"
+       ]
+      },
+      "9": {
+       "1": [
+        "Origen de la vida",
+        "Teorías de la evolución",
+        "Evidencias evolutivas"
+       ],
+       "2": [
+        "Sistemática y taxonomía",
+        "Dominios de la vida",
+        "Claves taxonómicas"
+       ],
+       "3": [
+        "Replicación, transcripción y traducción",
+        "Mutaciones",
+        "Biotecnología"
+       ],
+       "4": [
+        "Virus y bacterias",
+        "Inmunología básica",
+        "Aplicaciones de la microbiología"
+       ]
+      },
+      "10": {
+       "1": [
+        "La célula y sus organelos",
+        "Transporte de membrana",
+        "Fotosíntesis y respiración"
+       ],
+       "2": [
+        "Sistemas de nutrición",
+        "Sistemas de regulación",
+        "Sistema inmune"
+       ],
+       "3": [
+        "Mitosis y meiosis",
+        "Genética mendeliana y molecular",
+        "Selección natural"
+       ],
+       "4": [
+        "Flujo de energía",
+        "Ciclos del carbono, nitrógeno y agua",
+        "Problemáticas ambientales"
+       ]
+      },
+      "11": {
+       "1": [
+        "Transporte celular y ATP",
+        "Homeostasis y regulación",
+        "Sistema inmune"
+       ],
+       "2": [
+        "Síntesis de proteínas",
+        "Genética mendeliana y tipos de sangre",
+        "Selección natural y cladogramas"
+       ],
+       "3": [
+        "Cadenas y redes tróficas",
+        "Ciclos biogeoquímicos",
+        "Dinámica de poblaciones"
+       ],
+       "4": [
+        "Preguntas integradoras",
+        "Problemas ambientales globales",
+        "Simulacro Saber 11"
+       ]
+      }
+     }
     },
     {
      "nombre": "Química",
      "plan": "https://drive.google.com/open?id=1eSQZtcc5qPU0WHDV0ZkQvqL75xMOrUDr",
-     "temas": {}
+     "temas": {
+      "3": {
+       "1": [
+        "¿Qué es la materia?",
+        "Propiedades organolépticas",
+        "Materiales naturales y artificiales"
+       ],
+       "2": [
+        "Estados de la materia",
+        "Cambios de estado por temperatura",
+        "El ciclo del agua"
+       ],
+       "3": [
+        "Masa y peso",
+        "Volumen y capacidad",
+        "Instrumentos de medida",
+        "Cambios físicos de la materia"
+       ],
+       "4": [
+        "Mezclas homogéneas y heterogéneas",
+        "Métodos de separación",
+        "Preparación de recetas sencillas"
+       ]
+      },
+      "4": {
+       "1": [
+        "La materia y sus propiedades",
+        "Masa y volumen: unidades de medida",
+        "Instrumentos de medición",
+        "Densidad"
+       ],
+       "2": [
+        "Cambios físicos",
+        "Cambios químicos",
+        "Reversibilidad e irreversibilidad"
+       ],
+       "3": [
+        "Sustancias puras y mezclas",
+        "Mezclas homogéneas y heterogéneas",
+        "Métodos de separación"
+       ],
+       "4": [
+        "Materiales en la industria",
+        "Conductores y aislantes térmicos",
+        "Materiales naturales y sintéticos",
+        "Reducir, reutilizar y reciclar"
+       ]
+      },
+      "5": {
+       "1": [
+        "El átomo: estructura básica",
+        "Elementos y compuestos",
+        "La tabla periódica",
+        "Símbolos químicos"
+       ],
+       "2": [
+        "Propiedades generales y específicas",
+        "Densidad",
+        "Solubilidad: soluto y solvente",
+        "Conductividad térmica y eléctrica"
+       ],
+       "3": [
+        "Reacciones químicas",
+        "Oxidación, combustión y fermentación",
+        "Conservación de la materia"
+       ],
+       "4": [
+        "Métodos de separación",
+        "Destilación y cromatografía",
+        "Tratamiento del agua",
+        "Noción de pH"
+       ]
+      },
+      "6": {
+       "1": [
+        "Concepto de materia",
+        "Masa y peso",
+        "Propiedades generales y específicas",
+        "Densidad y flotabilidad"
+       ],
+       "2": [
+        "Estados de la materia y modelo de partículas",
+        "Cambios de estado"
+       ],
+       "3": [
+        "Sustancias puras y mezclas",
+        "Métodos de separación"
+       ],
+       "4": [
+        "El átomo y sus partes",
+        "Introducción a la tabla periódica"
+       ]
+      },
+      "7": {
+       "1": [
+        "Historia de los modelos atómicos",
+        "Partículas subatómicas",
+        "Número atómico y másico"
+       ],
+       "2": [
+        "Organización de la tabla periódica",
+        "Grupos y periodos",
+        "Metales, no metales y metaloides"
+       ],
+       "3": [
+        "Regla del octeto y estructura de Lewis",
+        "Enlace iónico y covalente"
+       ],
+       "4": [
+        "Fórmulas químicas",
+        "Óxidos, ácidos y bases",
+        "Escala de pH"
+       ]
+      },
+      "8": {
+       "1": [
+        "Números de oxidación",
+        "Función óxido",
+        "Función hidróxido"
+       ],
+       "2": [
+        "Función ácido y escala de pH",
+        "Función sal y neutralización"
+       ],
+       "3": [
+        "La reacción química",
+        "Tipos de reacciones",
+        "Balanceo por tanteo"
+       ],
+       "4": [
+        "Teoría cinética de los gases",
+        "Leyes de los gases",
+        "Aire y atmósfera"
+       ]
+      },
+      "9": {
+       "1": [
+        "Soluciones: soluto y solvente",
+        "Unidades de concentración"
+       ],
+       "2": [
+        "Cinética química y teoría de colisiones",
+        "Factores de la velocidad de reacción",
+        "Catalizadores"
+       ],
+       "3": [
+        "Gases ideales",
+        "Reacciones exotérmicas y endotérmicas",
+        "Calor y temperatura"
+       ],
+       "4": [
+        "El átomo de carbono",
+        "Compuestos orgánicos e inorgánicos",
+        "El petróleo y sus derivados"
+       ]
+      },
+      "10": {
+       "1": [
+        "Cifras significativas y conversión de unidades",
+        "Modelo cuántico y configuración electrónica",
+        "Propiedades periódicas"
+       ],
+       "2": [
+        "Enlace químico y geometría molecular",
+        "Nomenclatura inorgánica"
+       ],
+       "3": [
+        "Reacciones y balanceo redox",
+        "Mol y número de Avogadro",
+        "Estequiometría y reactivo límite"
+       ],
+       "4": [
+        "Leyes de los gases ideales",
+        "Soluciones y unidades de concentración",
+        "Diluciones"
+       ]
+      },
+      "11": {
+       "1": [
+        "Hibridación del carbono e isomería",
+        "Hidrocarburos",
+        "Petróleo y polímeros"
+       ],
+       "2": [
+        "Benceno",
+        "Alcoholes y fenoles",
+        "Éteres",
+        "Aldehídos y cetonas"
+       ],
+       "3": [
+        "Ácidos carboxílicos y derivados",
+        "Compuestos nitrogenados",
+        "Fármacos y polímeros"
+       ],
+       "4": [
+        "Biomoléculas",
+        "Química verde",
+        "Tratamiento de aguas y residuos"
+       ]
+      }
+     }
     },
     {
      "nombre": "Física",
      "plan": "https://drive.google.com/open?id=1HqRr3yL-Ym_g2Dwxcp4XghEJTLWt_hqd",
-     "temas": {}
+     "temas": {
+      "3": {
+       "1": [
+        "La luz: fuentes y propagación",
+        "Las sombras",
+        "Materiales opacos, transparentes y traslúcidos"
+       ],
+       "2": [
+        "El sonido y la vibración",
+        "Tono e intensidad",
+        "Cuidado del oído"
+       ],
+       "3": [
+        "Movimiento y trayectorias",
+        "La fuerza: empujar y halar",
+        "Máquinas simples"
+       ],
+       "4": [
+        "La energía en la vida diaria",
+        "Electricidad y seguridad",
+        "Imanes y magnetismo",
+        "Ahorro de energía"
+       ]
+      },
+      "4": {
+       "1": [
+        "La fuerza y sus efectos",
+        "Fuerzas de contacto y a distancia",
+        "Movimiento y rapidez"
+       ],
+       "2": [
+        "Trabajo y energía",
+        "Máquinas simples: palanca, polea, plano inclinado y rueda"
+       ],
+       "3": [
+        "Clases y fuentes de energía",
+        "Calor: conducción, convección y radiación",
+        "Circuitos básicos",
+        "Conductores y aislantes"
+       ],
+       "4": [
+        "El sonido: tono, intensidad y timbre",
+        "Reflexión y refracción de la luz",
+        "Descomposición de la luz",
+        "Energías renovables"
+       ]
+      },
+      "5": {
+       "1": [
+        "La corriente eléctrica",
+        "El circuito eléctrico",
+        "Circuitos en serie y paralelo",
+        "Seguridad eléctrica"
+       ],
+       "2": [
+        "Magnetismo y campo magnético",
+        "El electroimán",
+        "La brújula"
+       ],
+       "3": [
+        "Fuerza y movimiento",
+        "La fricción",
+        "Velocidad y aceleración",
+        "La gravedad"
+       ],
+       "4": [
+        "Flotabilidad y principio de Arquímedes",
+        "Presión en líquidos",
+        "Aerodinámica e hidrodinámica"
+       ]
+      },
+      "6": {
+       "1": [
+        "¿Qué es la física?",
+        "Magnitudes y Sistema Internacional",
+        "Instrumentos de medición"
+       ],
+       "2": [
+        "Masa, peso y volumen",
+        "Densidad y flotabilidad"
+       ],
+       "3": [
+        "La fuerza y sus efectos",
+        "Máquinas simples"
+       ],
+       "4": [
+        "Formas de energía",
+        "Circuito eléctrico simple",
+        "Conductores y aislantes"
+       ]
+      },
+      "7": {
+       "1": [
+        "Marco de referencia y trayectoria",
+        "Rapidez y velocidad",
+        "Movimiento rectilíneo uniforme"
+       ],
+       "2": [
+        "Vectores y tipos de fuerza",
+        "Leyes de Newton"
+       ],
+       "3": [
+        "Trabajo mecánico",
+        "Potencia",
+        "Energía cinética y potencial"
+       ],
+       "4": [
+        "Qué es una onda",
+        "El sonido y sus cualidades",
+        "Eco"
+       ]
+      },
+      "8": {
+       "1": [
+        "Concepto de presión",
+        "Presión atmosférica e hidrostática"
+       ],
+       "2": [
+        "Principio de Pascal y prensa hidráulica",
+        "Principio de Arquímedes"
+       ],
+       "3": [
+        "Calor y temperatura",
+        "Escalas de temperatura",
+        "Dilatación térmica"
+       ],
+       "4": [
+        "Transferencia de calor",
+        "Conductores y aislantes"
+       ]
+      },
+      "9": {
+       "1": [
+        "Péndulo, resorte, periodo y frecuencia",
+        "Ondas mecánicas y electromagnéticas"
+       ],
+       "2": [
+        "Naturaleza de la luz",
+        "Reflexión y refracción en espejos y lentes"
+       ],
+       "3": [
+        "Electrostática y ley de Coulomb",
+        "Ley de Ohm",
+        "Circuitos en serie y paralelo",
+        "Potencia eléctrica"
+       ],
+       "4": [
+        "Magnetismo terrestre",
+        "Electromagnetismo y motor eléctrico",
+        "Introducción a la física moderna"
+       ]
+      },
+      "10": {
+       "1": [
+        "Magnitudes escalares y vectoriales",
+        "Suma de vectores",
+        "Movimiento uniforme y uniformemente acelerado",
+        "Caída libre"
+       ],
+       "2": [
+        "Movimiento parabólico y circular",
+        "Leyes de Newton y diagramas de cuerpo libre"
+       ],
+       "3": [
+        "Trabajo y potencia",
+        "Energía mecánica y su conservación",
+        "Impulso y cantidad de movimiento"
+       ],
+       "4": [
+        "Hidrostática: Pascal y Arquímedes",
+        "Hidrodinámica: continuidad y Bernoulli"
+       ]
+      },
+      "11": {
+       "1": [
+        "Movimiento armónico simple",
+        "Ondas mecánicas",
+        "Acústica y efecto Doppler"
+       ],
+       "2": [
+        "Naturaleza de la luz",
+        "Espejos y lentes",
+        "Interferencia y polarización"
+       ],
+       "3": [
+        "Ley de Coulomb, campo y potencial",
+        "Ley de Ohm y circuitos mixtos",
+        "Leyes de Kirchhoff"
+       ],
+       "4": [
+        "Inducción electromagnética",
+        "Relatividad especial",
+        "Física cuántica"
+       ]
+      }
+     }
     }
    ]
   },
