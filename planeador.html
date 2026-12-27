@@ -31,10 +31,7 @@ td,th{border:1px solid #333;padding:5px;vertical-align:top;text-align:left}th{ba
 <label>Otros temas, uno por línea<textarea id="otros" rows="3"></textarea></label>
 <label>Meta del periodo (opcional)<textarea id="meta" rows="2"></textarea></label>
 <button id="crear">Crear planeación</button></section>
-<section class="np"><details><summary>Usar mi propia clave de IA (opcional)</summary>
-<p>Pega tu clave de Gemini (se crea en aistudio.google.com/apikey) o de Claude. No se guarda: se borra al cerrar la página.</p>
-<input id="clave" type="password" autocomplete="off" placeholder="Clave de Gemini o Claude"></details>
-<p>La IA recibe materia, grado, temas y meta. No escribas datos de estudiantes.</p>
+<section class="np"><p>La IA recibe materia, grado, temas y meta. No escribas datos de estudiantes.</p>
 <button id="otra" hidden>Volver a generar con IA</button><button id="pexa" hidden>Copiar instrucción de examen</button></section>
 <section id="salida" hidden><div class="np"><button class="v" id="word">Descargar Word</button><button class="v" onclick="print()">Guardar como PDF</button><p id="msg" role="status">Para PDF, elige «Guardar como PDF» en la ventana de impresión.</p></div>
 <div id="hoja"></div></section>
@@ -69,11 +66,7 @@ const base=()=>`${$('materia').value}, grado ${$('grado').value}, Colegio en Cú
 $('pexa').onclick=()=>copiar(`Crea un examen tipo Saber de 10 preguntas de selección múltiple (A-D) para ${base()} Cada pregunta con un contexto corto. Al final, clave de respuestas y explicación en hoja aparte.`);
 const CLAVES=['tema','meta','inicio','desarrollo','cierre','evaluacion','recursos'];
 async function pedirIA(texto){
- const k=$('clave').value.trim();
- if(k.startsWith('sk-ant-')){const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-6',max_tokens:16000,messages:[{role:'user',content:texto}]})});
-  if(!r.ok)throw new Error('Claude respondió con el error '+r.status+'. Revisa la clave y el saldo.');
-  return(await r.json()).content.filter(c=>c.type==='text').map(c=>c.text).join('')}
- /* sin clave propia: la misma IA (Gemini) que usa ARIA */
+ /* la misma IA (Gemini) y clave que usa ARIA */
  const w=await(await fetch('aria-widget.html')).text(),g=k||(w.match(/ARIA_CLAVE_GEMINI\s*=\s*'([^']+)'/)||[])[1];
  const modelos=((w.match(/GEMINI_MODELOS\s*=\s*\[([^\]]+)\]/)||[])[1]||'').match(/[\w.-]+/g)||[];
  let estado='sin configurar';
