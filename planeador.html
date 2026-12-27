@@ -67,14 +67,14 @@ $('pexa').onclick=()=>copiar(`Crea un examen tipo Saber de 10 preguntas de selec
 const CLAVES=['tema','meta','inicio','desarrollo','cierre','evaluacion','recursos'];
 async function pedirIA(texto){
  /* la misma IA (Gemini) y clave que usa ARIA */
- const w=await(await fetch('aria-widget.html')).text(),g=k||(w.match(/ARIA_CLAVE_GEMINI\s*=\s*'([^']+)'/)||[])[1];
+ const w=await(await fetch('aria-widget.html')).text(),g=(w.match(/ARIA_CLAVE_GEMINI\s*=\s*'([^']+)'/)||[])[1];
  const modelos=((w.match(/GEMINI_MODELOS\s*=\s*\[([^\]]+)\]/)||[])[1]||'').match(/[\w.-]+/g)||[];
  let estado='sin configurar';
  for(const m of g?modelos:[]){
   const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':g},body:JSON.stringify({contents:[{parts:[{text:texto}]}],generationConfig:{responseMimeType:'application/json'}})});
   if(r.ok)return(await r.json()).candidates[0].content.parts.filter(p=>!p.thought).map(p=>p.text||'').join('');
   estado=r.status}
- throw new Error('Gemini no respondió ('+estado+'). Revisa la clave o intenta en unos minutos.')}
+ throw new Error('La IA no respondió ('+estado+'). Intenta en unos minutos.')}
 async function generar(){
  const hoja=$('hoja'),tablas=hoja.querySelectorAll('table'),filas=hoja.querySelector('thead').parentNode.tBodies[0].rows,n=filas.length;
  const bloquear=v=>['word','crear','otra'].forEach(i=>$(i).disabled=v);
