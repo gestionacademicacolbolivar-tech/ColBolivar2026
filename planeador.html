@@ -10,7 +10,7 @@ input,select,textarea{width:100%;padding:10px;border:1px solid #aab6cc;border-ra
 #temas label{display:block;font-weight:400;padding:4px 0}#temas input{width:auto;margin-right:8px}
 button{background:var(--az);color:#fff;border:0;border-radius:8px;padding:12px 18px;font:600 15px system-ui;cursor:pointer;margin:4px 4px 0 0}button.v{background:var(--ve)}
 #hoja{overflow-x:auto;color:#000;font:13px Arial,sans-serif}table{border-collapse:collapse;width:100%;margin-bottom:12px}
-td,th{border:1px solid #333;padding:5px;vertical-align:top;text-align:left}th{background:#dcefe5}#hoja h2{font-size:15px;color:var(--az)}
+td,th{border:1px solid #333;padding:5px;vertical-align:top;text-align:left}th{background:#dcefe5}td{white-space:pre-wrap}#hoja h2{font-size:15px;color:var(--az)}
 .memb td{text-align:center;vertical-align:middle;font-weight:700}.memb img{height:62px}
 @page{size:letter landscape;margin:10mm}
 @media print{body{background:#fff}header,.np{display:none}main{max-width:none;padding:0}section{border:0;padding:0}#hoja{overflow:visible}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}tr{break-inside:avoid}}
@@ -49,22 +49,28 @@ $('grado').onchange=materias;$('materia').onchange=temas;
 document.addEventListener('input',()=>{try{localStorage.setItem('cbplan',JSON.stringify(Object.fromEntries(campos.map(c=>[c,$(c).value]))))}catch(e){}});
 $('logo').onchange=e=>{const f=e.target.files[0];if(!f){logo2='';return}const r=new FileReader();r.onload=()=>logo2=r.result;r.readAsDataURL(f)};
 const elegidos=()=>[...document.querySelectorAll('#temas :checked')].map(x=>x.value).concat($('otros').value.split('\n').map(x=>x.trim()).filter(Boolean));
-const COLS=['Semana','Tema','Meta de aprendizaje','Inicio','Desarrollo','Cierre','Evaluación','Recursos'];
-const tabla=(filas,cab,cls='')=>`<table class="${cls}">${cab?'<thead><tr>'+cab.map(c=>`<th>${c}</th>`).join('')+'</tr></thead>':''}<tbody>${filas.map(f=>'<tr>'+f.map(c=>`<td contenteditable>${esc(c)}</td>`).join('')+'</tr>').join('')}</tbody></table>`;
-$('crear').onclick=()=>{
- const t=elegidos(),n=Math.min(12,Math.max(1,+$('nsem').value||9));if(!t.length){alert('Elige o escribe al menos un tema.');return}
- const sem=[...Array(n)].map((_,i)=>{const x=t[Math.floor(i*t.length/n)];return[i+1,x,`Comprender y aplicar: ${x}.`,'Pregunta de saberes previos y situación del contexto.','Explicación, ejemplos y trabajo en equipo.','Socialización y ticket de salida.','Participación y taller corto.','Tablero, guía y cuaderno.']});
+const tabla=(filas,cab,w,cls='')=>`<table class="${cls}"${w?` data-w="${w}"`:''}>${cab?'<thead><tr>'+cab.map((c,i)=>`<th${w?` style="width:${w.split(',')[i]/144}%"`:''}>${c}</th>`).join('')+'</tr></thead>':''}<tbody>${filas.map(f=>'<tr>'+f.map(c=>`<td contenteditable>${esc(c)}</td>`).join('')+'</tr>').join('')}</tbody></table>`;
+const txt=v=>Array.isArray(v)?v.map(x=>'• '+x).join('\n'):String(v??'');
+const lineas=(...p)=>p.filter(x=>x[1]).map(([t,v])=>(t?t+': ':'')+txt(v)).join('\n\n');
+function pintar(f,sem,n){
+ const dos='3200,11200';
  $('hoja').innerHTML=`<table class="memb"><tr><td><img src="assets/img/escudo-encabezado.png" alt="Escudo"></td><td>COLEGIO INTEGRADO SIMÓN BOLÍVAR<br>GESTIÓN ACADÉMICA<br>SEGUIMIENTO ACADÉMICO<br>PLANEACIÓN ACADÉMICA</td><td>GA-F16<br>Versión 1.0<br>04-04-2016</td>${logo2?`<td><img src="${logo2}" alt="Logo"></td>`:''}</tr></table>`+
  '<h2>Identificación</h2>'+tabla([['Docente',$('docente').value,'Materia',$('materia').value],['Grado',$('grado').value,'Grupos',$('grupos').value],['Periodo',$('periodo').value,'Año',$('anio').value],['Horas semanales',$('horas').value,'Semanas',n]])+
- '<h2>Estructura del periodo</h2>'+tabla([['Meta',$('meta').value||'Desarrollar las competencias asociadas a: '+t.join(', ')+'.'],['Estándares y DBA',''],['Ajustes razonables (DUA / PIAR, sin nombres)','Varias formas de presentar, participar y demostrar lo aprendido.']])+
- '<h2>Secuencia semanal</h2>'+tabla(sem,COLS)+
- '<h2>Evaluación</h2>'+tabla([['Cognitivo (saber)',''],['Procedimental (hacer)',''],['Actitudinal (ser)','']],['Dimensión','Criterios, instrumentos y porcentaje'])+
- '<h2>Firmas</h2>'+tabla([['\n\n','',''],['Docente','Coordinación académica','Rectoría']]);
+ '<h2>Fase 1. Estructura general del periodo</h2>'+tabla([['Meta de aprendizaje global',f.meta],['Pregunta problematizadora',f.pregunta],['Ejes temáticos',txt(f.ejes)],['DBA asociados',txt(f.dba)],['Estándar de competencia',txt(f.estandar)],['Lineamiento y marco legal',lineas(['',f.lineamiento],['','Ley 115 de 1994; Decreto 1290 de 2009, compilado en el Decreto 1075 de 2015.'])],['Ajustes razonables (DUA / PIAR, sin nombres)',txt(f.dua)]],null,dos)+
+ '<h2>Fase 2. Planeación semanal</h2>'+tabla(sem.map((s,i)=>{const q=s.saber||{};return[`SEM ${i+1}\n${s.titulo||''}`,lineas(['',s.meta],['Evidencia',s.evidencia]),lineas(['INICIO',s.inicio],['DESARROLLO',s.desarrollo],['Sustento',s.sustento],['CIERRE',s.cierre]),lineas(['EVALUACIÓN',s.evaluacion],['PREGUNTA SABER',q.pregunta&&[q.pregunta,...(q.opciones||[]),'Respuesta: '+q.respuesta].join('\n')],['COMPROMISO',s.compromiso],['RECURSOS',s.recursos])]}),['Semana y tema','Metas y evidencias','Secuencia didáctica','Evaluación, tarea y recursos'],'2000,2600,5600,4200')+
+ '<h2>Fase 3. Síntesis institucional</h2>'+tabla([[txt(f.competencias),lineas(['Básicos',f.procesos_basicos],['Superiores',f.procesos_superiores])]],['Competencias','Procesos mentales'],'7200,7200')+
+ '<h2>Logro integral</h2>'+tabla([[f.logro]])+
+ '<h2>Desempeños y evaluación</h2>'+tabla(['Cognitivo','Procedimental','Actitudinal'].map((d,i)=>{const k=d.toLowerCase();return[d,txt(f['desempeno_'+k]),txt(f['evaluacion_'+k])]}),['Dimensión','Desempeño','Criterios, instrumentos y porcentaje'],'2400,6000,6000')+
+ '<h2>Matriz de seguimiento</h2>'+tabla((f.matriz||[]).map(m=>['indicador','previos','temas','evaluacion','criterios','tiempo'].map(k=>txt(m[k]))),['Indicador','Conocimientos previos','Temas','Evaluación','Criterios','Tiempo'],'3000,2600,2800,2400,2400,1200')+
+ '<h2>Actividades de apoyo</h2>'+tabla([['Estudiantes con dificultades',txt(f.apoyo_dificultades)],['Estudiantes avanzados',txt(f.apoyo_avanzados)]],null,dos)+
+ '<h2>Bibliografía (APA 7)</h2>'+tabla([[txt(f.bibliografia)]])+
+ '<h2>Firmas</h2>'+tabla([['\n\n','',''],['Revisó: Jefe de área','Verificó: Coordinación académica','Validó: Rectoría']]);
+}
+$('crear').onclick=()=>{if(!elegidos().length){alert('Elige o escribe al menos un tema.');return}
  $('salida').hidden=$('otra').hidden=$('pexa').hidden=false;$('salida').scrollIntoView({behavior:'smooth'});generar()};
 const copiar=t=>navigator.clipboard.writeText(t).then(()=>alert('Instrucción copiada.'),()=>prompt('Copia este texto:',t));
 const base=()=>`${$('materia').value}, grado ${$('grado').value}, Colegio en Cúcuta (Colombia). Temas: ${elegidos().join('; ')}.`;
 $('pexa').onclick=()=>copiar(`Crea un examen tipo Saber de 10 preguntas de selección múltiple (A-D) para ${base()} Cada pregunta con un contexto corto. Al final, clave de respuestas y explicación en hoja aparte.`);
-const CLAVES=['tema','meta','inicio','desarrollo','cierre','evaluacion','recursos'];
 /* Intermediario en Google Apps Script: allí se guarda la clave de Gemini. El texto plano evita la verificación CORS previa. */
 const IA_URL='https://script.google.com/macros/s/AKfycbxz3WZZNVv4UcwIZDMj8S88RomnKk4iLt3Wc2TPvCPYMsgHr_DNQZE1ok4I1hTYZyaJ4A/exec';
 async function pedirIA(texto){
@@ -72,27 +78,32 @@ async function pedirIA(texto){
  let d;try{d=await r.json()}catch(e){throw new Error('El intermediario no respondió bien. Revisa que el acceso sea «Cualquier usuario».')}
  if(!d.texto)throw new Error((d.error||'Respuesta vacía')+'.');
  return d.texto}
+async function json(p){let err;for(let i=0;i<2;i++)try{const t=await pedirIA(p);return JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1))}catch(e){err=e}throw err}
 async function generar(){
- const hoja=$('hoja'),tablas=hoja.querySelectorAll('table'),filas=hoja.querySelector('thead').parentNode.tBodies[0].rows,n=filas.length;
- const bloquear=v=>['word','crear','otra'].forEach(i=>$(i).disabled=v);
- bloquear(true);$('msg').textContent='La IA está escribiendo tu planeación. Puede tardar un minuto; espera antes de descargar.';
+ const n=Math.min(12,Math.max(1,+$('nsem').value||9)),bloquear=v=>['word','crear','otra'].forEach(i=>$(i).disabled=v),avisar=t=>$('msg').textContent=t;
+ const ctx=`Eres un experto en diseño curricular colombiano (MEN, DBA, Estándares Básicos de Competencias, Lineamientos, Decreto 1290). Escribe en español. ${base()} Periodo ${$('periodo').value}, ${n} semanas, ${$('horas').value} horas semanales. ${$('meta').value?'Meta del docente: '+$('meta').value:''} Usa situaciones reales de Cúcuta, adecuadas a la edad. Revisa que cálculos y respuestas sean correctos.`;
+ bloquear(true);
  try{
-  const t=await pedirIA(`Eres un experto en diseño curricular colombiano (MEN, Estándares Básicos de Competencias, DBA, Decreto 1290). Escribe en español una planeación de ${n} semanas, ${$('horas').value} horas semanales, periodo ${$('periodo').value}. ${base()} ${$('meta').value?'Meta del docente: '+$('meta').value:''}
-Cada semana debe ser distinta y progresar en dificultad, incluso si repite tema: subtema específico, meta medible, actividades concretas con tiempos en minutos, ejemplos con cifras o textos reales y situaciones de Cúcuta, evaluación con criterio observable y recursos precisos. La última semana incluye repaso y evaluación del periodo. No inventes números de DBA ni citas.
-Responde solo con JSON: {"meta":"","estandares":"","cognitivo":"criterios, instrumentos y porcentaje","procedimental":"","actitudinal":"","semanas":[{"tema":"","meta":"","inicio":"","desarrollo":"","cierre":"","evaluacion":"","recursos":""}]}`);
-  const d=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));
-  if(!Array.isArray(d.semanas)||d.semanas.length<n)throw new Error('La IA entregó la planeación incompleta. Pulsa «Volver a generar».');
-  [...filas].forEach((f,i)=>CLAVES.forEach((k,j)=>{if(d.semanas[i][k])f.cells[j+1].textContent=d.semanas[i][k]}));
-  const celda=(tb,i,v)=>{if(v)tb.rows[i].cells[1].textContent=v},est=tablas[2],ev=hoja.querySelectorAll('thead')[1].parentNode.tBodies[0];
-  celda(est,0,d.meta);celda(est,1,d.estandares);['cognitivo','procedimental','actitudinal'].forEach((k,i)=>celda(ev,i,d[k]));
-  $('msg').textContent='Planeación escrita con IA. Revísala y corrige lo que haga falta antes de entregarla.';
- }catch(e){console.error(e);$('msg').textContent='La IA no pudo completar la planeación: '+e.message+' Lo que ves es solo la plantilla.'}
- bloquear(false)}
+  const sem=[];
+  while(sem.length<n){const a=sem.length+1,b=Math.min(n,sem.length+3);avisar(`Escribiendo las semanas ${a} a ${b} de ${n}…`);
+   const d=await json(`${ctx}
+Escribe SOLO las semanas ${a} a ${b}. Semanas ya escritas (no las repitas y sigue la progresión): ${sem.map(s=>s.titulo).join('; ')||'ninguna'}. ${b===n?'La semana '+n+' integra, repasa y evalúa el periodo.':''}
+Cada semana: un título creativo ligado a un hilo narrativo; meta medible; evidencia observable; inicio con gancho y pregunta detonadora; desarrollo paso a paso con material concreto, trabajo en equipo y ejemplos con datos; sustento pedagógico (autor y por qué aplica); cierre; evaluación con instrumento; pregunta tipo Saber con contexto, 4 opciones (a-d) y respuesta explicada; compromiso para casa; recursos. Indica minutos en inicio, desarrollo y cierre.
+Responde solo JSON: {"semanas":[{"titulo":"","meta":"","evidencia":"","inicio":"","desarrollo":"","sustento":"","cierre":"","evaluacion":"","saber":{"pregunta":"","opciones":["a) "],"respuesta":""},"compromiso":"","recursos":""}]}`);
+   if(!d.semanas?.length)throw new Error('La IA entregó semanas vacías.');sem.push(...d.semanas.slice(0,b-a+1))}
+  avisar('Escribiendo la estructura del periodo y la síntesis final…');
+  const f=await json(`${ctx}
+Semanas de la planeación: ${sem.map((s,i)=>i+1+'. '+s.titulo+': '+s.meta).join(' | ')}
+Redacta la estructura y la síntesis. La meta global usa SABRÁN, HARÁN y SERÁN. DBA del grado indicado; si no estás seguro del número, no lo pongas. En bibliografía, máximo 4 obras reales que conozcas con certeza, en APA 7. La evaluación suma 100%. La matriz tiene 3 filas.
+Responde solo JSON: {"meta":"","pregunta":"","ejes":[""],"dba":[""],"estandar":"","lineamiento":"","dua":[""],"competencias":[""],"procesos_basicos":"","procesos_superiores":"","logro":"","desempeno_cognitivo":"","desempeno_procedimental":"","desempeno_actitudinal":"","evaluacion_cognitivo":"","evaluacion_procedimental":"","evaluacion_actitudinal":"","matriz":[{"indicador":"","previos":"","temas":"","evaluacion":"","criterios":"","tiempo":""}],"apoyo_dificultades":[""],"apoyo_avanzados":[""],"bibliografia":[""]}`);
+  pintar(f,sem,n);avisar('Planeación lista. Verifica los DBA, las respuestas y la bibliografía antes de entregarla.');bloquear(false)
+ }catch(e){console.error(e);avisar('La IA no pudo completar la planeación: '+e.message+' Pulsa «Volver a generar».');bloquear(false);$('word').disabled=!$('hoja').children.length}
+}
 $('otra').onclick=generar;
 const png=async src=>{const i=new Image();i.src=src;await i.decode();const c=document.createElement('canvas');c.width=i.width;c.height=i.height;c.getContext('2d').drawImage(i,0,0);const b=await new Promise(r=>c.toBlob(r));return{data:await b.arrayBuffer(),p:i.width/i.height}};
 $('word').onclick=async()=>{try{
  const D=docx,W=14400,P=(t,o={})=>String(t).split('\n').map(l=>new D.Paragraph({alignment:o.al,children:[new D.TextRun({text:l,bold:o.b,size:o.s||17,font:'Arial'})]}));
- const T=async(el,memb)=>{const n=el.rows[0].cells.length,an=n===8?[1000,1800,2000,1900,2300,1800,1800,1800]:Array(n).fill(Math.floor(W/n));
+ const T=async(el,memb)=>{const n=el.rows[0].cells.length,an=el.dataset.w?el.dataset.w.split(',').map(Number):Array(n).fill(Math.floor(W/n));
   return new D.Table({width:{size:W,type:'dxa'},columnWidths:an,rows:await Promise.all([...el.rows].map(async r=>new D.TableRow({tableHeader:r.parentNode.tagName==='THEAD',cantSplit:true,children:await Promise.all([...r.cells].map(async(c,j)=>{const img=c.querySelector('img');let ch;
    if(img){const g=await png(img.src);ch=[new D.Paragraph({alignment:'center',children:[new D.ImageRun({data:g.data,transformation:{width:Math.round(55*g.p),height:55}})]})]}else ch=P(c.innerText,{b:memb||c.tagName==='TH',al:memb?'center':undefined});
    return new D.TableCell({width:{size:an[j],type:'dxa'},shading:c.tagName==='TH'?{fill:'DCEFE5'}:undefined,margins:{left:80,right:80},children:ch})}))})))})};
