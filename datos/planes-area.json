@@ -7,7 +7,82 @@
     {
      "nombre": "Aritmética",
      "plan": "https://drive.google.com/open?id=11I9hN18TcObq_NzlH1Ceef31yGm6FDdj",
-     "temas": {}
+     "temas": {
+      "1": {
+       "1": [
+        "Números hasta 50: conteo, lectura y orden",
+        "Adición y sustracción hasta 50",
+        "Números ordinales",
+        "Secuencias y patrones numéricos"
+       ],
+       "2": [
+        "Números hasta 100",
+        "Decenas y unidades",
+        "Adición y sustracción con y sin reagrupación",
+        "Cálculo mental hasta 100"
+       ],
+       "3": [
+        "Números hasta 500 y centenas",
+        "Comparación y orden",
+        "Adición con reagrupación y sustracción desagrupando",
+        "Tablas y diagramas de barras"
+       ],
+       "4": [
+        "Números hasta 999",
+        "Descomposición en centenas, decenas y unidades",
+        "Problemas de adición y sustracción"
+       ]
+      },
+      "3": {
+       "1": [
+        "Números hasta 1.000.000: lectura, composición y orden",
+        "Adición y sustracción con y sin reagrupación",
+        "Operaciones combinadas y patrones aditivos"
+       ],
+       "2": [
+        "Multiplicación y sus términos",
+        "Doble, triple y cuádruple",
+        "Tablas y múltiplos",
+        "Patrones multiplicativos"
+       ],
+       "3": [
+        "División exacta e inexacta",
+        "Relación entre multiplicación y división",
+        "Números primos y compuestos",
+        "Criterios de divisibilidad"
+       ],
+       "4": [
+        "Fracciones equivalentes",
+        "Comparación de fracciones",
+        "Adición y sustracción con igual denominador",
+        "Igualdades"
+       ]
+      },
+      "7": {
+       "1": [
+        "Números enteros: recta numérica, valor absoluto y orden",
+        "Operaciones con enteros",
+        "Potenciación y radicación",
+        "MCD y mcm"
+       ],
+       "2": [
+        "Números racionales y representación decimal",
+        "Operaciones con racionales",
+        "Potenciación y radicación de racionales"
+       ],
+       "3": [
+        "Razones y proporciones",
+        "Proporcionalidad directa e inversa",
+        "Regla de tres simple y compuesta"
+       ],
+       "4": [
+        "Lenguaje algebraico",
+        "Ecuaciones aditivas y multiplicativas",
+        "Ecuaciones con números racionales",
+        "Patrones"
+       ]
+      }
+     }
     },
     {
      "nombre": "Estadística",
