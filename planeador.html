@@ -1,24 +1,41 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Planeador 2027 · ColBolívar</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--az:#12306e;--ve:#0b7a53;--f:#eef2f7}*{box-sizing:border-box}
-body{margin:0;background:var(--f);color:#14213d;font:16px/1.45 system-ui,sans-serif}
-header,main{max-width:1100px;margin:auto;padding:16px}header h1{margin:0;color:var(--az)}header a{color:var(--az)}
-section{background:#fff;border:1px solid #d5ddea;border-radius:12px;padding:16px;margin-bottom:14px}h3{margin:0 0 10px;color:var(--az)}
-.g{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}label{font-weight:600;font-size:14px}
-input,select,textarea{width:100%;padding:10px;border:1px solid #aab6cc;border-radius:8px;font:inherit;margin-top:3px}
-#temas label{display:block;font-weight:400;padding:4px 0}#temas input{width:auto;margin-right:8px}
-button{background:var(--az);color:#fff;border:0;border-radius:8px;padding:12px 18px;font:600 15px system-ui;cursor:pointer;margin:4px 4px 0 0}button.v{background:var(--ve)}
+:root{--az:#12306e;--ve:#0b7a53;--ye:#ffc93c;--ink:#1d2a22}*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(#2b7a3a1f 1.5px,transparent 2px) 0 0/22px 22px,#f2f7f1;color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif}
+.top{background:#fff;position:relative;line-height:0}.top img{display:block;width:100%;max-width:1680px;height:auto;margin:auto}
+.back{position:absolute;top:10px;left:10px;background:#fffffff0;color:#1c4f27;font:800 14px/1.4 Nunito,sans-serif;padding:8px 16px;border-radius:99px;text-decoration:none;box-shadow:0 4px 12px #0003}
+.tit{text-align:center;color:#fff;padding:20px 16px;background:linear-gradient(120deg,#12306e,#0b7a53);border-bottom:6px solid;border-image:linear-gradient(90deg,#ffd100 50%,#003893 50% 75%,#ce1126 75%) 1}
+.tit h1{margin:0;font:800 clamp(24px,4vw,38px)/1.2 Sora,sans-serif}.tit h1 span{color:var(--ye)}.tit p{margin:6px 0 0}
+main{max-width:1100px;margin:auto;padding:18px 14px 50px}
+.pasos{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:0;list-style:none}.pasos li{background:#fff;border-radius:99px;padding:6px 16px 6px 6px;font-weight:800;box-shadow:0 3px 10px #0001}
+.pasos b{display:inline-grid;place-items:center;width:28px;height:28px;margin-right:8px;border-radius:50%;background:var(--ve);color:#fff}
+.card{background:#fff;border-radius:22px;padding:22px;margin-bottom:22px;box-shadow:0 10px 30px #12306e17;border-top:7px solid var(--ve)}.card:nth-of-type(2){border-top-color:#ffa63d}.card:nth-of-type(3){border-top-color:var(--az)}
+.card h2.h{display:flex;align-items:center;gap:14px;margin:0 0 16px;color:var(--az);font:800 22px Sora,sans-serif}.h img{width:58px;height:58px;object-fit:contain}
+.g{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}label{font-weight:800;font-size:15px}
+input,select,textarea{width:100%;margin-top:5px;padding:12px 14px;border:2px solid #d3e0d5;border-radius:14px;background:#fbfdfb;font:600 16px Nunito,sans-serif;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--ve);box-shadow:0 0 0 4px #0b7a5326}
+#temas{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}#temas p{width:100%;margin:0}
+#temas label{display:flex;align-items:center;gap:8px;padding:10px 16px;border:2px solid #d3e0d5;border-radius:99px;background:#fbfdfb;cursor:pointer;transition:.2s}
+#temas label:hover{transform:translateY(-2px);border-color:var(--ve)}#temas label:has(:checked){background:var(--ve);border-color:var(--ve);color:#fff}#temas input{width:18px;height:18px;margin:0;accent-color:var(--ye)}
+button{margin:8px 8px 0 0;padding:13px 24px;border:0;border-radius:99px;background:linear-gradient(135deg,#12306e,#2453b8);color:#fff;font:800 16px Nunito,sans-serif;cursor:pointer;box-shadow:0 6px 16px #12306e40;transition:.2s}
+button:hover:enabled{transform:translateY(-2px);filter:brightness(1.1)}button:disabled{opacity:.45;cursor:wait}button.v{background:linear-gradient(135deg,#0b7a53,#13a06d)}
+#crear{display:block;width:100%;margin-top:16px;font-size:20px;padding:17px;background:linear-gradient(135deg,#ffa63d,#ffd54a);color:#3b2400}
+#msg{font-weight:800;color:var(--az)}
+#salida:has(#word:disabled) #msg::before{content:"";display:inline-block;width:18px;height:18px;margin-right:10px;vertical-align:-3px;border:3px solid #cfe3d6;border-top-color:var(--ve);border-radius:50%;animation:g 1s linear infinite}@keyframes g{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 #hoja{overflow-x:auto;color:#000;font:13px Arial,sans-serif}table{border-collapse:collapse;width:100%;margin-bottom:12px}
 td,th{border:1px solid #333;padding:5px;vertical-align:top;text-align:left}th{background:#dcefe5}td{white-space:pre-wrap}#hoja h2{font-size:15px;color:var(--az)}
 .memb td{text-align:center;vertical-align:middle;font-weight:700}.memb img{height:62px}
 @page{size:letter landscape;margin:10mm}
-@media print{body{background:#fff}header,.np{display:none}main{max-width:none;padding:0}section{border:0;padding:0}#hoja{overflow:visible}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}tr{break-inside:avoid}}
+@media print{body{background:#fff}.top,.tit,.pasos,.np{display:none!important}main{max-width:none;padding:0}.card{border:0;box-shadow:none;padding:0;margin:0}#hoja{overflow:visible}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}tr{break-inside:avoid}}
 </style></head><body>
-<header><a href="index.html">Volver al portal</a><h1>Planeador académico 2027</h1>
-<p>Llena tus datos, elige los temas, revisa la hoja y descárgala. Puedes corregir cualquier celda haciendo clic en ella.</p></header>
+<div class="top"><a class="back" href="index.html">← Volver al portal</a><picture><source media="(max-width:700px)" srcset="assets/img/5c667116bd.webp"><img src="assets/img/ee7024a6a9.webp" width="1800" height="441" alt="Todos somos ColBolívar"></picture></div>
+<header class="tit"><h1>Planeador académico <span>2027</span></h1><p>Tu planeación con ayuda de la inteligencia artificial, lista para revisar y descargar.</p></header>
 <main>
-<section class="np"><h3>1. Tus datos</h3><div class="g">
+<ol class="pasos"><li><b>1</b>Tus datos</li><li><b>2</b>Elige temas</li><li><b>3</b>Revisa y descarga</li></ol>
+<section class="np card"><h2 class="h"><img src="assets/img/portada/nuevo/ic-02.webp" alt="">Tus datos</h2><div class="g">
 <label>Docente<input id="docente" placeholder="Nombre completo"></label>
 <label>Grado<select id="grado"></select></label><label>Materia<select id="materia"></select></label>
 <label>Grupos<input id="grupos" placeholder="Ej. 6-1, 6-2"></label>
@@ -27,13 +44,13 @@ td,th{border:1px solid #333;padding:5px;vertical-align:top;text-align:left}th{ba
 <label>Horas por semana<input id="horas" type="number" value="4" min="1"></label>
 <label>Semanas<input id="nsem" type="number" value="9" min="1" max="12"></label>
 <label>Segundo logo (opcional)<input id="logo" type="file" accept="image/png,image/jpeg"></label></div></section>
-<section class="np"><h3>2. Contenidos</h3><div id="temas"></div>
+<section class="np card"><h2 class="h"><img src="assets/img/portada/nuevo/ic-10.webp" alt="">¿Qué vas a enseñar?</h2><div id="temas"></div>
 <label>Otros temas, uno por línea<textarea id="otros" rows="3"></textarea></label>
 <label>Meta del periodo (opcional)<textarea id="meta" rows="2"></textarea></label>
-<button id="crear">Crear planeación</button></section>
+<p id="cuenta" role="status"></p><button id="crear">✨ Crear mi planeación</button></section>
 <section class="np"><p>La IA recibe materia, grado, temas y meta. No escribas datos de estudiantes.</p>
 <button id="otra" hidden>Volver a generar con IA</button><button id="pexa" hidden>Copiar instrucción de examen</button></section>
-<section id="salida" hidden><div class="np"><button class="v" id="word">Descargar Word</button><button class="v" onclick="print()">Guardar como PDF</button><p id="msg" role="status">Para PDF, elige «Guardar como PDF» en la ventana de impresión.</p></div>
+<section id="salida" class="card" hidden><div class="np"><h2 class="h"><img src="assets/img/portada/nuevo/ic-01.webp" alt="">Tu planeación</h2></div><div class="np"><button class="v" id="word">📄 Descargar Word</button><button class="v" onclick="print()">🖨️ Guardar como PDF</button><p id="msg" role="status">Para PDF, elige «Guardar como PDF» en la ventana de impresión.</p></div>
 <div id="hoja"></div></section>
 </main>
 <script src="assets/vendor/docx.umd.js"></script>
@@ -112,4 +129,7 @@ $('word').onclick=async()=>{try{
  const doc=new D.Document({sections:[{properties:{page:{size:{width:12240,height:15840,orientation:'landscape'},margin:{top:700,bottom:700,left:700,right:700}}},headers:{default:new D.Header({children:[cab,new D.Paragraph('')]})},children:cuerpo}]});
  const a=document.createElement('a');a.href=URL.createObjectURL(await D.Packer.toBlob(doc));a.download=`Plan_${$('materia').value}_Grado${$('grado').value}_P${$('periodo').value}_${$('anio').value}.docx`.replace(/\s+/g,'_');a.click();$('msg').textContent='Word descargado.'
 }catch(e){console.error(e);$('msg').textContent='No se pudo crear el Word: '+e.message}};
+</script><script>
+const contar=()=>{const n=document.querySelectorAll('#temas :checked').length+$('otros').value.split('\n').filter(x=>x.trim()).length;$('cuenta').textContent=n?'✅ Temas elegidos: '+n:'👆 Elige o escribe al menos un tema.'};
+['input','change'].forEach(e=>document.addEventListener(e,contar));contar();
 </script></body></html>
