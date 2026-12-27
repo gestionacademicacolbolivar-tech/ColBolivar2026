@@ -58,11 +58,18 @@ td,th{border:1px solid #333;padding:5px;vertical-align:top;text-align:left}th{ba
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let K,logo2='';const campos=['docente','grupos','anio','horas','nsem','otros','meta'];
 const banda=g=>g==='Transición'?g:g<=3?'1-3':g<=5?'4-5':g<=9?'6-9':'10-11';
-function materias(){const l=K.bandas[banda($('grado').value)];$('materia').innerHTML=l.map(m=>`<option>${esc(m)}`).join('');temas()}
-function temas(){const l=(K.temas[K.familias[$('materia').value]]||{})[$('grado').value]||[];$('temas').innerHTML=l.length?'<p>Temas sugeridos (verifícalos con tu plan de área):</p>'+l.map(t=>`<label><input type="checkbox" value="${esc(t)}">${esc(t)}</label>`).join(''):'<p>No hay temas sugeridos. Escríbelos abajo.</p>'}
-fetch('datos/planeador-catalogo.json').then(r=>r.json()).then(d=>{K=d;$('grado').innerHTML=['Transición',1,2,3,4,5,6,7,8,9,10,11].map(g=>`<option>${g}`).join('');
+let P={areas:[]};
+const PARECIDAS={'LECO':'Lenguaje','Laboratorio de Inglés':'Inglés','Inglés Técnico':'Inglés','Biología y Ambiental':'Biología','Religión':'Educación Religiosa','Ética y Valores':'Educación Ética','Informática':'Tecnología e Informática','Artística':'Educación Artística','Ciencias Económicas y Políticas':'Economía','Geografía e Historia':'Ciencias Sociales','Razonamiento Cuantitativo':'Matemáticas'};
+const delPlan=()=>P.areas.flatMap(a=>a.asignaturas).find(x=>x.nombre===$('materia').value);
+const opciones=l=>l.map(m=>`<option>${esc(m)}`).join('');
+function materias(){const g=$('grado').value;
+ $('materia').innerHTML=g==='Transición'||!P.areas.length?opciones(K.bandas[banda(g)]):P.areas.map(a=>`<optgroup label="${esc(a.area)}">${opciones(a.asignaturas.map(x=>x.nombre))}</optgroup>`).join('')+'<optgroup label="Primaria (área general)">'+opciones(['Matemáticas','Ciencias Naturales','Ciencias Sociales','Lenguaje','Inglés'])+'</optgroup>';temas()}
+function temas(){const m=$('materia').value,x=delPlan(),oficiales=x?.temas?.[$('grado').value]?.[$('periodo').value];
+ const l=oficiales||(K.temas[K.familias[m]||K.familias[PARECIDAS[m]]]||{})[$('grado').value]||[];
+ $('temas').innerHTML=(x?`<p><a href="${esc(x.plan)}" target="_blank" rel="noopener">📘 Abrir el plan de área de ${esc(m)}</a></p>`:'')+(l.length?`<p>${oficiales?'Temas del plan de área para este periodo:':'Temas sugeridos (no son del plan de área; verifícalos):'}</p>`+l.map(t=>`<label><input type="checkbox" value="${esc(t)}">${esc(t)}</label>`).join(''):'<p>Aún no hay temas cargados. Cópialos de tu plan de área en la casilla de abajo.</p>')}
+Promise.all(['datos/planeador-catalogo.json','datos/planes-area.json'].map(u=>fetch(u).then(r=>r.json()))).then(([d,planes])=>{K=d;P=planes;$('grado').innerHTML=['Transición',1,2,3,4,5,6,7,8,9,10,11].map(g=>`<option>${g}`).join('');
  try{const s=JSON.parse(localStorage.getItem('cbplan')||'{}');campos.forEach(c=>{if(s[c])$(c).value=s[c]})}catch(e){}materias()}).catch(()=>{$('temas').textContent='No se pudo cargar el catálogo. Recarga la página.'});
-$('grado').onchange=materias;$('materia').onchange=temas;
+$('grado').onchange=materias;$('materia').onchange=$('periodo').onchange=temas;
 document.addEventListener('input',()=>{try{localStorage.setItem('cbplan',JSON.stringify(Object.fromEntries(campos.map(c=>[c,$(c).value]))))}catch(e){}});
 $('logo').onchange=e=>{const f=e.target.files[0];if(!f){logo2='';return}const r=new FileReader();r.onload=()=>logo2=r.result;r.readAsDataURL(f)};
 const elegidos=()=>[...document.querySelectorAll('#temas :checked')].map(x=>x.value).concat($('otros').value.split('\n').map(x=>x.trim()).filter(Boolean));

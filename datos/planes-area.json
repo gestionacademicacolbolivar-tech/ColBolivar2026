@@ -1,0 +1,145 @@
+{
+ "_nota": "temas: {\"grado\": {\"periodo\": [\"tema\", ...]}} tomados del plan de área",
+ "areas": [
+  {
+   "area": "Matemáticas",
+   "asignaturas": [
+    {
+     "nombre": "Aritmética",
+     "plan": "https://drive.google.com/open?id=11I9hN18TcObq_NzlH1Ceef31yGm6FDdj",
+     "temas": {}
+    },
+    {
+     "nombre": "Estadística",
+     "plan": "https://drive.google.com/open?id=1dxKKIlwiTQBYYXuekm0VBxVo4iclXIzY",
+     "temas": {}
+    },
+    {
+     "nombre": "Razonamiento Cuantitativo",
+     "plan": "https://drive.google.com/open?id=1NDZbXjx4LSttFtjSMFx5McakarS40PMR",
+     "temas": {}
+    }
+   ]
+  },
+  {
+   "area": "Humanidades",
+   "asignaturas": [
+    {
+     "nombre": "Lengua Castellana",
+     "plan": "https://drive.google.com/open?id=113FNehsyM7onTkbwhJA_6E9nghLwZFkP",
+     "temas": {}
+    },
+    {
+     "nombre": "LECO",
+     "plan": "https://drive.google.com/open?id=1vSq0XpPSVmaAl3GblRc8zHzN-28zQZvB",
+     "temas": {}
+    },
+    {
+     "nombre": "Laboratorio de Inglés",
+     "plan": "https://drive.google.com/open?id=1hqn60hIs_tQBY_wvez3jEpV6T2-PL3So",
+     "temas": {}
+    },
+    {
+     "nombre": "Inglés Técnico",
+     "plan": "https://drive.google.com/open?id=1BV9KNnzl-4--g4cyHC6o7J_Mragw-OiL",
+     "temas": {}
+    }
+   ]
+  },
+  {
+   "area": "Ciencias Naturales y Educación Ambiental",
+   "asignaturas": [
+    {
+     "nombre": "Biología y Ambiental",
+     "plan": "https://drive.google.com/open?id=18ockU2nd4GhXHlpI5Sx-WNEq-hx67a2v",
+     "temas": {}
+    },
+    {
+     "nombre": "Química",
+     "plan": "https://drive.google.com/open?id=1eSQZtcc5qPU0WHDV0ZkQvqL75xMOrUDr",
+     "temas": {}
+    },
+    {
+     "nombre": "Física",
+     "plan": "https://drive.google.com/open?id=1HqRr3yL-Ym_g2Dwxcp4XghEJTLWt_hqd",
+     "temas": {}
+    }
+   ]
+  },
+  {
+   "area": "Educación Religiosa Escolar",
+   "asignaturas": [
+    {
+     "nombre": "Religión",
+     "plan": "https://drive.google.com/open?id=1yrusZwteM6zvNV3HuVI4SRZF9KJJIXer",
+     "temas": {}
+    }
+   ]
+  },
+  {
+   "area": "Ética y Valores Humanos",
+   "asignaturas": [
+    {
+     "nombre": "Ética y Valores",
+     "plan": "https://drive.google.com/open?id=1kqVmYV7R53HmNehDWZ9GIDygerAVcrRe",
+     "temas": {}
+    }
+   ]
+  },
+  {
+   "area": "Educación Física, Recreación y Deportes",
+   "asignaturas": [
+    {
+     "nombre": "Educación Física",
+     "plan": "https://drive.google.com/open?id=17L_In-NyZTpAfYrtilkOPfbkGnGtCf80",
+     "temas": {}
+    }
+   ]
+  },
+  {
+   "area": "Tecnología e Informática",
+   "asignaturas": [
+    {
+     "nombre": "Informática",
+     "plan": "https://drive.google.com/open?id=1Fs-FFv0tUdoy9Bh6JO62_3wO_hLryy79",
+     "temas": {}
+    }
+   ]
+  },
+  {
+   "area": "Educación Artística y Cultural",
+   "asignaturas": [
+    {
+     "nombre": "Artística",
+     "plan": "https://drive.google.com/open?id=1E8UPvX7rL9xk9BEr7Z2TOO-Bxa_v7Vmk",
+     "temas": {}
+    }
+   ]
+  },
+  {
+   "area": "Ciencias Económicas y Políticas",
+   "asignaturas": [
+    {
+     "nombre": "Ciencias Económicas y Políticas",
+     "plan": "https://drive.google.com/open?id=1nMfzw0shGcizpsmtYXSC52kKrYMg5KXH",
+     "temas": {}
+    },
+    {
+     "nombre": "Geografía e Historia",
+     "plan": "https://drive.google.com/open?id=1VGnxc3mD-LgNhIerTpYYXxjh2J2oGN_G",
+     "temas": {}
+    }
+   ]
+  },
+  {
+   "area": "Filosofía",
+   "asignaturas": [
+    {
+     "nombre": "Filosofía",
+     "plan": "https://drive.google.com/open?id=1KYUy-dpbDQFoZbPLCZW1nJFuDARGG3Q3",
+     "temas": {}
+    }
+   ]
+  }
+ ]
+}
