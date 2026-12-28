@@ -276,7 +276,184 @@
     {
      "nombre": "Estadística",
      "plan": "https://drive.google.com/open?id=1dxKKIlwiTQBYYXuekm0VBxVo4iclXIzY",
-     "temas": {}
+     "temas": {
+      "3": {
+       "1": [
+        "Tablas de datos y frecuencias",
+        "Pictogramas, barras y líneas",
+        "Encuestas sencillas"
+       ],
+       "2": [
+        "La moda y el promedio",
+        "Aumento y disminución entre variables"
+       ],
+       "3": [
+        "Patrones aditivos y multiplicativos",
+        "Secuencias",
+        "Cambio y variación"
+       ],
+       "4": [
+        "Nociones de probabilidad",
+        "Eventos posibles, seguros e imposibles"
+       ]
+      },
+      "4": {
+       "1": [
+        "Patrones numéricos y gráficos",
+        "Población, muestra y variable",
+        "Frecuencia, moda y rango"
+       ],
+       "2": [
+        "Gráficas de barras y de líneas",
+        "Gráficas circulares",
+        "Cambio de una cantidad respecto a otra"
+       ],
+       "3": [
+        "Media, mediana y moda"
+       ],
+       "4": [
+        "Experimentos aleatorios",
+        "Probabilidad simple",
+        "Igualdades, desigualdades y ecuaciones"
+       ]
+      },
+      "5": {
+       "1": [
+        "Frecuencia, moda y rango",
+        "Tablas de doble entrada",
+        "Gráficas de líneas y circulares"
+       ],
+       "2": [
+        "Secuencias y variación",
+        "Patrones aditivos y multiplicativos"
+       ],
+       "3": [
+        "Probabilidad de un evento",
+        "Situaciones aleatorias y determinísticas"
+       ],
+       "4": [
+        "Magnitudes directa e inversamente proporcionales",
+        "Igualdades y ecuaciones"
+       ]
+      },
+      "6": {
+       "1": [
+        "Recolección de datos",
+        "Población, muestra y variables"
+       ],
+       "2": [
+        "Tablas de frecuencias",
+        "Barras, circulares, puntos y polígonos de frecuencia"
+       ],
+       "3": [
+        "Media, mediana y moda",
+        "Rango"
+       ],
+       "4": [
+        "Experimentos y sucesos aleatorios",
+        "Espacio muestral",
+        "Probabilidad"
+       ]
+      },
+      "7": {
+       "1": [
+        "Población, muestra y variables",
+        "Caracterización de variables"
+       ],
+       "2": [
+        "Frecuencia absoluta, relativa y acumulada",
+        "Diagramas de barras, circulares y de líneas"
+       ],
+       "3": [
+        "Media, mediana y moda para datos no agrupados"
+       ],
+       "4": [
+        "Experimentos aleatorios y espacio muestral",
+        "Diagrama de árbol",
+        "Regla de Laplace"
+       ]
+      },
+      "8": {
+       "1": [
+        "Distribución de frecuencias",
+        "Gráficas estadísticas",
+        "Histogramas y polígonos de frecuencia"
+       ],
+       "2": [
+        "Media aritmética, mediana y moda",
+        "Diagrama de tallo y hojas"
+       ],
+       "3": [
+        "Rango y desviación media",
+        "Varianza y desviación típica",
+        "Coeficiente de variación"
+       ],
+       "4": [
+        "Diagrama de árbol y principio multiplicativo",
+        "Regla de Laplace",
+        "Propiedades de la probabilidad"
+       ]
+      },
+      "9": {
+       "1": [
+        "Población, muestra y variables",
+        "Gráficas estadísticas",
+        "Medidas de tendencia central"
+       ],
+       "2": [
+        "Cuartiles y diagrama de caja y bigotes",
+        "Medidas de dispersión"
+       ],
+       "3": [
+        "Diagrama de árbol y factorial",
+        "Permutaciones con y sin repetición"
+       ],
+       "4": [
+        "Variaciones y combinaciones",
+        "Probabilidad y regla de Laplace"
+       ]
+      },
+      "10": {
+       "1": [
+        "Variables cualitativas y cuantitativas",
+        "Distribución de frecuencias",
+        "Análisis de gráficos"
+       ],
+       "2": [
+        "Tendencia central para datos agrupados y no agrupados"
+       ],
+       "3": [
+        "Medidas de dispersión",
+        "Cuartiles, deciles y percentiles"
+       ],
+       "4": [
+        "Principios multiplicativo y aditivo",
+        "Unión de sucesos",
+        "Probabilidad condicional"
+       ]
+      },
+      "11": {
+       "1": [
+        "Reglas de probabilidad",
+        "Probabilidad condicional",
+        "Sucesos independientes y dependientes"
+       ],
+       "2": [
+        "Población, muestra y muestreo",
+        "Medidas de tendencia central",
+        "Cuartiles y percentiles"
+       ],
+       "3": [
+        "Tendencia central y posición en datos agrupados",
+        "Análisis de estudios estadísticos"
+       ],
+       "4": [
+        "Medidas de dispersión",
+        "Gráficos de dispersión y correlación",
+        "Análisis de tendencias"
+       ]
+      }
+     }
     },
     {
      "nombre": "Razonamiento Cuantitativo",
