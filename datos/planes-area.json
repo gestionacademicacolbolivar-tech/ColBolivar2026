@@ -81,6 +81,121 @@
         "Ecuaciones con números racionales",
         "Patrones"
        ]
+      },
+      "2": {
+       "1": [
+        "Conjuntos",
+        "Números hasta 1.000 y valor posicional",
+        "Adición y sustracción de tres cifras",
+        "Patrones aditivos y cálculo mental"
+       ],
+       "2": [
+        "Comparación y orden hasta 1.000",
+        "Mayor que, menor que, igual",
+        "Cálculo mental",
+        "Situaciones aditivas"
+       ],
+       "3": [
+        "La multiplicación como suma de iguales",
+        "Multiplicación con y sin reagrupación",
+        "Múltiplos",
+        "Patrones multiplicativos"
+       ],
+       "4": [
+        "La división como reparto equitativo",
+        "Relación entre multiplicación y división",
+        "Concepto de fracción"
+       ]
+      },
+      "4": {
+       "1": [
+        "Sistema de numeración decimal y otros sistemas",
+        "Adición y sustracción de naturales",
+        "Multiplicación por 2 y 3 cifras"
+       ],
+       "2": [
+        "Propiedades de la multiplicación",
+        "División de naturales",
+        "Múltiplos, divisores y criterios de divisibilidad",
+        "Números primos, m.c.m. y m.c.d."
+       ],
+       "3": [
+        "Fracciones homogéneas y heterogéneas",
+        "Fracciones equivalentes y números mixtos",
+        "Operaciones con fracciones"
+       ],
+       "4": [
+        "Números decimales: lectura, escritura y comparación",
+        "Operaciones con decimales",
+        "Porcentajes"
+       ]
+      },
+      "9": {
+       "1": [
+        "Números reales y la recta real",
+        "Potenciación y notación científica",
+        "Radicación y racionalización",
+        "Logaritmación"
+       ],
+       "2": [
+        "Concepto de función, dominio y rango",
+        "Función lineal y afín",
+        "Pendiente y ecuación de la recta"
+       ],
+       "3": [
+        "Sistemas de ecuaciones lineales y métodos de solución",
+        "Problemas con sistemas",
+        "Sistemas de inecuaciones"
+       ],
+       "4": [
+        "Función cuadrática y su gráfica",
+        "Función exponencial y logarítmica"
+       ]
+      },
+      "10": {
+       "1": [
+        "Números racionales e irracionales",
+        "Decimales periódicos y conversión a fracción",
+        "Intervalos e inecuaciones"
+       ],
+       "2": [
+        "Ángulos y sus medidas",
+        "Razones trigonométricas y ángulos notables",
+        "Triángulos rectángulos",
+        "Teoremas del seno y del coseno"
+       ],
+       "3": [
+        "Identidades trigonométricas",
+        "Gráficas de funciones trigonométricas",
+        "Ecuaciones trigonométricas"
+       ],
+       "4": [
+        "Operaciones y composición de funciones",
+        "Funciones exponencial y logarítmica",
+        "Sucesiones, límites y continuidad",
+        "Razón de cambio y pendiente de la tangente"
+       ]
+      },
+      "11": {
+       "1": [
+        "Números reales y la recta real",
+        "Desigualdades, intervalos e inecuaciones",
+        "Cónicas"
+       ],
+       "2": [
+        "Funciones: dominio, recorrido, cortes y simetría",
+        "Funciones polinómicas, racionales, exponenciales y logarítmicas",
+        "Operaciones con funciones"
+       ],
+       "3": [
+        "Sucesiones de números reales",
+        "Límites y sus propiedades"
+       ],
+       "4": [
+        "Continuidad",
+        "Variación y razón de cambio",
+        "Derivada de una función"
+       ]
       }
      }
     },
