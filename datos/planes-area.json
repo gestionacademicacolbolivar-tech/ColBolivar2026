@@ -1113,7 +1113,235 @@
     {
      "nombre": "Religión",
      "plan": "https://drive.google.com/open?id=1yrusZwteM6zvNV3HuVI4SRZF9KJJIXer",
-     "temas": {}
+     "temas": {
+      "1": {
+       "1": [
+        "La vida y sus manifestaciones",
+        "Dios crea la vida",
+        "El cuidado de la vida"
+       ],
+       "2": [
+        "La vida es obra de Dios",
+        "Dios Padre creador",
+        "Dios forma un gran pueblo"
+       ],
+       "3": [
+        "La vida que Jesús comunica",
+        "Jesús enseña a amar la vida",
+        "María",
+        "El Espíritu Santo"
+       ],
+       "4": [
+        "La vida crece en la Iglesia",
+        "Jesús funda la Iglesia",
+        "El Bautismo"
+       ]
+      },
+      "2": {
+       "1": [
+        "La amistad y la armonía en las relaciones",
+        "Los amigos dan sentido a la vida",
+        "La reconciliación"
+       ],
+       "2": [
+        "La amistad de Dios con los seres humanos",
+        "La Biblia cuenta esa historia",
+        "El amor de Dios"
+       ],
+       "3": [
+        "La amistad en la vida de Jesús",
+        "El mandamiento del amor",
+        "Jesús buen pastor"
+       ],
+       "4": [
+        "La amistad de Dios crece en la Iglesia",
+        "La Iglesia comunidad misionera",
+        "El perdón y la amistad"
+       ]
+      },
+      "3": {
+       "1": [
+        "Los acontecimientos de la vida se celebran",
+        "Significado de las fiestas",
+        "La creación canta la gloria de Dios"
+       ],
+       "2": [
+        "La celebración en la vida del pueblo",
+        "La pascua de Israel",
+        "Fiestas en honor a María"
+       ],
+       "3": [
+        "La celebración en la vida de Jesús",
+        "El anuncio del Reino",
+        "La resurrección"
+       ],
+       "4": [
+        "La fe celebrada en la Iglesia",
+        "La Eucaristía dominical",
+        "Los sacramentos"
+       ]
+      },
+      "4": {
+       "1": [
+        "La vocación",
+        "El ser humano y su misión en la vida",
+        "La felicidad y el sentido de la vida"
+       ],
+       "2": [
+        "La vocación en la historia de la salvación",
+        "El Éxodo y la libertad",
+        "La Alianza con Israel"
+       ],
+       "3": [
+        "Juan Bautista prepara el camino",
+        "Jesús anuncia el Reino",
+        "Los doce apóstoles",
+        "El sí de María"
+       ],
+       "4": [
+        "La Iglesia comunidad de hermanos",
+        "El Espíritu Santo santificador",
+        "Los sacramentos"
+       ]
+      },
+      "5": {
+       "1": [
+        "Testimonio y confianza",
+        "Coherencia y buen ejemplo",
+        "Mártires y testigos de la fe"
+       ],
+       "2": [
+        "El plan de Dios para Israel",
+        "Abraham, Moisés y Débora",
+        "Los profetas"
+       ],
+       "3": [
+        "El testimonio de Juan Bautista",
+        "Jesús revela la misericordia del Padre",
+        "María, discípula y testigo"
+       ],
+       "4": [
+        "Testimonio de la primera comunidad cristiana",
+        "Los sacramentos",
+        "La Iglesia en diálogo con el mundo"
+       ]
+      },
+      "6": {
+       "1": [
+        "Dimensiones esenciales de la persona",
+        "Dignidad, derechos y deberes",
+        "Declaración Universal de los Derechos Humanos"
+       ],
+       "2": [
+        "El ser humano, imagen y semejanza de Dios",
+        "Dios se revela en la historia de Israel",
+        "El pecado y sus consecuencias"
+       ],
+       "3": [
+        "La encarnación: Jesús verdadero Dios y hombre",
+        "Jesús y la defensa de los excluidos"
+       ]
+      },
+      "7": {
+       "1": [
+        "La creación del ser humano y la familia",
+        "Las relaciones familiares"
+       ],
+       "2": [
+        "La familia de Nazaret",
+        "El matrimonio y la familia en la enseñanza de Jesús"
+       ],
+       "3": [
+        "La familia educadora en valores y en la fe",
+        "Visiones actuales sobre la familia"
+       ]
+      },
+      "8": {
+       "1": [
+        "Grupo y comunidad",
+        "Relaciones interpersonales",
+        "Solución dialogada de conflictos"
+       ],
+       "2": [
+        "La Alianza de Yahvé con Israel",
+        "Los profetas y el pecado del pueblo",
+        "El anuncio de una nueva Alianza"
+       ],
+       "3": [
+        "El pueblo judío y el Imperio romano",
+        "Jesús forma un nuevo pueblo",
+        "Los doce apóstoles"
+       ],
+       "4": [
+        "El origen de la Iglesia",
+        "Las primeras comunidades",
+        "Unidad, paz y reconciliación"
+       ]
+      },
+      "9": {
+       "1": [
+        "Ética y moral",
+        "El bien y el mal",
+        "Ética ciudadana"
+       ],
+       "2": [
+        "La Alianza y los mandamientos",
+        "La moral cristiana"
+       ],
+       "3": [
+        "La enseñanza de Jesús sobre el decálogo y el amor",
+        "Las bienaventuranzas"
+       ],
+       "4": [
+        "Cristo y la vida moral",
+        "Los sacramentos y la vida moral"
+       ]
+      },
+      "10": {
+       "1": [
+        "Proyecto de vida",
+        "Sentido de la vida",
+        "Autoestima, valores y virtudes"
+       ],
+       "2": [
+        "La vocación de Abraham",
+        "Los patriarcas y Josué",
+        "La dignidad de la vida humana"
+       ],
+       "3": [
+        "Jesús referente del proyecto de vida",
+        "Las parábolas y el Reino de Dios",
+        "El Espíritu Santo"
+       ],
+       "4": [
+        "La Iglesia y otras confesiones",
+        "Discernimiento y análisis de la realidad",
+        "Vocación cristiana"
+       ]
+      },
+      "11": {
+       "1": [
+        "Desafíos del mundo actual",
+        "Orientación vocacional y profesional",
+        "Dimensión ética y social"
+       ],
+       "2": [
+        "Problemas sociales en Israel",
+        "La justicia en el Antiguo Testamento",
+        "La predicación social de los profetas"
+       ],
+       "3": [
+        "Contexto social en tiempos de Jesús",
+        "Jesús y Zaqueo",
+        "Jesús como modelo de vida"
+       ],
+       "4": [
+        "El aporte del cristianismo a la sociedad",
+        "Las primeras comunidades",
+        "La casa común y la paz"
+       ]
+      }
+     }
     }
    ]
   },
