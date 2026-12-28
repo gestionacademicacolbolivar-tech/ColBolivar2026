@@ -196,6 +196,80 @@
         "Variación y razón de cambio",
         "Derivada de una función"
        ]
+      },
+      "5": {
+       "1": [
+        "Operaciones con números naturales",
+        "Potenciación y radicación",
+        "Múltiplos y divisores",
+        "Problemas aditivos y multiplicativos"
+       ],
+       "2": [
+        "División por 2 y 3 cifras",
+        "Criterios de divisibilidad",
+        "Números primos y compuestos",
+        "Factores primos, m.c.m. y m.c.d."
+       ],
+       "3": [
+        "Fracciones: términos y representación",
+        "Fracciones equivalentes",
+        "Operaciones con fracciones",
+        "Fracción de una cantidad"
+       ],
+       "4": [
+        "Números decimales: lectura, escritura y orden",
+        "Operaciones con decimales",
+        "Razones y proporciones",
+        "Ecuaciones"
+       ]
+      },
+      "6": {
+       "1": [
+        "Sistemas de numeración",
+        "Operaciones con números naturales",
+        "Potenciación y radicación",
+        "Divisibilidad, m.c.m. y m.c.d."
+       ],
+       "2": [
+        "Operaciones con fracciones",
+        "Números decimales y sus operaciones",
+        "Conversión entre fracción y decimal"
+       ],
+       "3": [
+        "Estimaciones y cálculos aproximados",
+        "Números enteros en la recta numérica",
+        "Valor absoluto y orden",
+        "Operaciones con enteros"
+       ],
+       "4": [
+        "Razones y proporciones",
+        "Proporcionalidad directa e inversa",
+        "Porcentaje",
+        "Igualdades, ecuaciones e inecuaciones"
+       ]
+      },
+      "8": {
+       "1": [
+        "Números racionales e irracionales",
+        "Expresión decimal",
+        "El conjunto de los números reales"
+       ],
+       "2": [
+        "Lenguaje algebraico",
+        "Monomios y polinomios",
+        "Productos y cocientes notables",
+        "División sintética y teorema del residuo"
+       ],
+       "3": [
+        "Factor común",
+        "Factorización de binomios y trinomios",
+        "Cubo perfecto",
+        "Factorización completa"
+       ],
+       "4": [
+        "Fracciones algebraicas y sus operaciones",
+        "Ecuaciones e inecuaciones"
+       ]
       }
      }
     },
