@@ -468,7 +468,254 @@
     {
      "nombre": "Lengua Castellana",
      "plan": "https://drive.google.com/open?id=113FNehsyM7onTkbwhJA_6E9nghLwZFkP",
-     "temas": {}
+     "temas": {
+      "1": {
+       "1": [
+        "Vocales y consonantes iniciales",
+        "El nombre propio",
+        "El cuento: personajes y secuencia",
+        "Grafomotricidad"
+       ],
+       "2": [
+        "Nuevos fonemas (n, t, b, d, r, c, g, j)",
+        "La etiqueta y el afiche",
+        "Narración de historietas"
+       ],
+       "3": [
+        "Fonemas complejos y abecedario",
+        "Orden alfabético",
+        "El afiche",
+        "La oración"
+       ],
+       "4": [
+        "Combinaciones silábicas",
+        "El artículo",
+        "Texto instructivo",
+        "Uso de mayúsculas y punto"
+       ]
+      },
+      "3": {
+       "1": [
+        "La narración y sus partes",
+        "La radio",
+        "Textos literarios",
+        "Lectura de cuentos, fábulas y leyendas"
+       ],
+       "2": [
+        "Las preposiciones",
+        "Trabalenguas",
+        "La noticia y los avisos",
+        "La televisión",
+        "Texto informativo"
+       ],
+       "3": [
+        "El pictograma y las señales",
+        "El verbo y los pronombres",
+        "Texto poético",
+        "Texto expositivo"
+       ],
+       "4": [
+        "Palabras polisémicas y homófonas",
+        "La sílaba y el acento",
+        "Historietas y guion teatral",
+        "Texto icónico"
+       ]
+      },
+      "4": {
+       "1": [
+        "El sustantivo",
+        "El adjetivo y el artículo",
+        "El verbo y la oración",
+        "Las preposiciones",
+        "La descripción"
+       ],
+       "2": [
+        "La narración: cuento, mito y leyenda",
+        "El párrafo y la idea principal",
+        "Infografía y afiche",
+        "Elementos de la comunicación"
+       ],
+       "3": [
+        "Signos de puntuación",
+        "Resumen y mapas conceptuales",
+        "Exposición oral y debate",
+        "Publicidad y propaganda"
+       ],
+       "4": [
+        "El teatro",
+        "La carta y el correo electrónico",
+        "Texto instructivo",
+        "Variantes lingüísticas"
+       ]
+      },
+      "5": {
+       "1": [
+        "Sustantivo, artículo y adjetivo",
+        "El verbo y la oración",
+        "Pronombres personales",
+        "Clases de textos literarios"
+       ],
+       "2": [
+        "Las preposiciones",
+        "El párrafo",
+        "Texto descriptivo",
+        "La novela"
+       ],
+       "3": [
+        "Sinónimos y antónimos",
+        "Género lírico y figuras literarias",
+        "Texto informativo, instructivo y explicativo",
+        "Exposición oral"
+       ],
+       "4": [
+        "Texto argumentativo",
+        "Conectores",
+        "La entrevista",
+        "El acento, hiato y diptongo",
+        "Género dramático"
+       ]
+      },
+      "6": {
+       "1": [
+        "Fuentes para argumentar",
+        "El verbo y la cohesión",
+        "Género narrativo: cuento, mito y leyenda"
+       ],
+       "2": [
+        "Diversidad cultural",
+        "Esquemas para organizar información",
+        "Género lírico",
+        "Infogramas"
+       ],
+       "3": [
+        "Conectores y palabras polisémicas",
+        "La noticia",
+        "Artículos de opinión"
+       ],
+       "4": [
+        "La coma y la tilde diacrítica",
+        "Textos publicitarios",
+        "Coplas, trovas y refranes",
+        "Historietas y anuncios"
+       ]
+      },
+      "7": {
+       "1": [
+        "Cuento, mito, fábula y leyenda",
+        "Tradición oral",
+        "Variaciones lingüísticas",
+        "Texto narrativo"
+       ],
+       "2": [
+        "Discurso argumentativo oral",
+        "Relatos fantásticos y de ciencia ficción",
+        "Medios audiovisuales",
+        "Texto expositivo"
+       ],
+       "3": [
+        "Textos líricos: métrica y rima",
+        "Textos informativos"
+       ],
+       "4": [
+        "El teatro y su simbología",
+        "Comunicación no verbal",
+        "Textos icónicos",
+        "Textos argumentativos"
+       ]
+      },
+      "8": {
+       "1": [
+        "Funciones del lenguaje",
+        "El debate",
+        "Literatura precolombina y del Descubrimiento",
+        "El signo y las máximas conversacionales"
+       ],
+       "2": [
+        "Texto expositivo: artículo enciclopédico",
+        "Redes sociales",
+        "Comprensión de textos literarios"
+       ],
+       "3": [
+        "La noticia",
+        "Género lírico",
+        "Modernismo y Vanguardia",
+        "La caricatura",
+        "La argumentación"
+       ],
+       "4": [
+        "La biografía",
+        "Signos de puntuación",
+        "Literatura contemporánea",
+        "Géneros periodísticos"
+       ]
+      },
+      "9": {
+       "1": [
+        "Texto narrativo",
+        "La oración compuesta",
+        "Literatura de la Conquista y la Colonia",
+        "Reglas ortográficas"
+       ],
+       "2": [
+        "Mestizaje e identidad",
+        "Romanticismo, Realismo y Modernismo",
+        "Pintura mural",
+        "Infografías"
+       ],
+       "3": [
+        "Textos periodísticos y expositivos",
+        "Lenguaje publicitario y noticia",
+        "Noticiero y documental"
+       ],
+       "4": [
+        "Textos instructivos",
+        "Novela latinoamericana contemporánea",
+        "La fotografía",
+        "Raíz, terminación y acentuación"
+       ]
+      },
+      "10": {
+       "1": [
+        "El relato, el informe y el ensayo",
+        "La argumentación",
+        "Crónica, reportaje y reseña",
+        "Literatura medieval y renacentista"
+       ],
+       "2": [
+        "Coherencia y cohesión",
+        "Figuras literarias y relaciones semánticas",
+        "Literatura barroca, romántica y realista"
+       ],
+       "3": [
+        "Texto informativo y científico",
+        "Intención comunicativa y contexto",
+        "Literatura española"
+       ],
+       "4": [
+        "Expresión oral y guion",
+        "Hipótesis, tesis y ensayo",
+        "Literatura contemporánea",
+        "Cine, teatro y medios"
+       ]
+      },
+      "11": {
+       "1": [
+        "Etimologías, extranjerismos y tecnicismos",
+        "Técnicas de estudio y comprensión de textos"
+       ],
+       "2": [
+        "Tipología textual: textos continuos y discontinuos"
+       ],
+       "3": [
+        "Ensayo, reporte y crónica",
+        "Técnicas de lectura crítica"
+       ],
+       "4": [
+        "Técnicas de escritura",
+        "Lectura rápida y comprensiva"
+       ]
+      }
+     }
     },
     {
      "nombre": "LECO",
