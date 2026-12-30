@@ -274,6 +274,186 @@
      }
     },
     {
+     "nombre": "Geometría",
+     "plan": "https://drive.google.com/open?id=1NDZbXjx4LSttFtjSMFx5McakarS40PMR",
+     "temas": {
+      "1": {
+       "1": [
+        "Posiciones relativas entre objetos",
+        "Arriba y abajo, izquierda y derecha",
+        "Dentro, fuera y en el borde"
+       ],
+       "2": [
+        "Sólidos geométricos",
+        "Prismas, cubos y pirámides",
+        "Cilindros y conos"
+       ],
+       "3": [
+        "Figuras planas y plano cartesiano",
+        "Patrones geométricos",
+        "Líneas paralelas, verticales y horizontales"
+       ],
+       "4": [
+        "Comparación de atributos medibles",
+        "Grande, mediano y pequeño",
+        "Medición con patrones arbitrarios"
+       ]
+      },
+      "2": {
+       "1": [
+        "Líneas rectas, curvas y paralelas",
+        "Posiciones y desplazamientos",
+        "Representación de un lugar en plano"
+       ],
+       "2": [
+        "La longitud y su medida",
+        "Medidas de tiempo"
+       ],
+       "3": [
+        "Figuras planas y polígonos",
+        "Sólidos geométricos",
+        "Patrones gráficos"
+       ],
+       "4": [
+        "Estimación de longitud, área, capacidad y peso",
+        "Instrumentos de medida"
+       ]
+      },
+      "3": {
+       "1": [
+        "Rectas y ángulos",
+        "Rectas perpendiculares y paralelas",
+        "Polígonos"
+       ],
+       "2": [
+        "El metro, múltiplos y submúltiplos",
+        "Perímetro y área",
+        "Horas, volumen y capacidad"
+       ],
+       "3": [
+        "Ubicación y trayectoria",
+        "Traslación y giros",
+        "Figuras simétricas, ampliación y reducción"
+       ],
+       "4": [
+        "Sólidos geométricos"
+       ]
+      },
+      "4": {
+       "1": [
+        "Relaciones entre rectas",
+        "Ángulos y su clasificación",
+        "Triángulos y cuadriláteros"
+       ],
+       "2": [
+        "Sistemas de medidas: longitud, tiempo, capacidad y masa"
+       ],
+       "3": [
+        "Perímetro y unidades de área",
+        "Área de triángulos, cuadriláteros y figuras compuestas"
+       ],
+       "4": [
+        "Coordenadas, desplazamiento y trayectoria",
+        "Rotación y traslación en el plano",
+        "Sólidos"
+       ]
+      },
+      "5": {
+       "1": [
+        "Ángulos, rectas y polígonos"
+       ],
+       "2": [
+        "Polígonos y medición"
+       ],
+       "3": [
+        "Medición y sólidos"
+       ],
+       "4": [
+        "Sólidos geométricos"
+       ]
+      },
+      "6": {
+       "1": [
+        "Medición y construcción de ángulos",
+        "Polígonos y triángulos"
+       ],
+       "2": [
+        "Plano cartesiano",
+        "Traslación, rotación y reflexión"
+       ],
+       "3": [
+        "Longitud y perímetro",
+        "Unidades de superficie",
+        "Áreas de figuras planas y circulares"
+       ],
+       "4": [
+        "Unidades de masa, tiempo y temperatura"
+       ]
+      },
+      "7": {
+       "1": [
+        "Polígonos y triángulos",
+        "Teorema de Pitágoras",
+        "Semejanza y congruencia"
+       ],
+       "2": [
+        "Cuadriláteros",
+        "Movimientos en el plano",
+        "Homotecias"
+       ],
+       "3": [
+        "Unidades de superficie",
+        "Longitud de la circunferencia",
+        "Área de prismas y pirámides"
+       ],
+       "4": [
+        "Poliedros y cuerpos redondos",
+        "Capacidad y volumen"
+       ]
+      },
+      "8": {
+       "1": [
+        "Movimientos en el plano y homotecia",
+        "Líneas notables del triángulo"
+       ],
+       "2": [
+        "Congruencia de triángulos",
+        "Teorema de Tales",
+        "Semejanza de triángulos"
+       ],
+       "3": [
+        "Teorema de Pitágoras",
+        "Distancia entre dos puntos",
+        "Perímetro y longitud"
+       ],
+       "4": [
+        "Poliedros, prismas y pirámides",
+        "Áreas y volúmenes de cuerpos redondos"
+       ]
+      },
+      "9": {
+       "1": [
+        "La circunferencia",
+        "Ángulos: sistemas circular y sexagesimal"
+       ],
+       "2": [
+        "Razones trigonométricas",
+        "Ángulos notables",
+        "Teorema de Pitágoras"
+       ],
+       "3": [
+        "Trayectorias y longitudes",
+        "Teorema de Tales",
+        "Longitudes y áreas de figuras planas"
+       ],
+       "4": [
+        "Prismas, pirámides, cilindros y conos",
+        "Área y volumen de la esfera"
+       ]
+      }
+     }
+    },
+    {
      "nombre": "Estadística",
      "plan": "https://drive.google.com/open?id=1dxKKIlwiTQBYYXuekm0VBxVo4iclXIzY",
      "temas": {
@@ -458,7 +638,50 @@
     {
      "nombre": "Razonamiento Cuantitativo",
      "plan": "https://drive.google.com/open?id=1NDZbXjx4LSttFtjSMFx5McakarS40PMR",
-     "temas": {}
+     "temas": {
+      "10": {
+       "1": [
+        "Coordenadas cartesianas",
+        "Distancia entre dos puntos",
+        "Punto medio de un segmento"
+       ],
+       "2": [
+        "La línea recta y sus ecuaciones",
+        "Pendiente",
+        "Rectas paralelas, perpendiculares y secantes"
+       ],
+       "3": [
+        "Movimientos en el plano y homotecias",
+        "Áreas sombreadas de figuras compuestas"
+       ],
+       "4": [
+        "Análisis gráfico de funciones",
+        "Funciones algebraicas, exponenciales y logarítmicas"
+       ]
+      },
+      "11": {
+       "1": [
+        "Matemática financiera",
+        "Proporcionalidad y regla de tres",
+        "Porcentaje e interés"
+       ],
+       "2": [
+        "Gráficas de funciones",
+        "Razón y cambio de magnitudes",
+        "Tendencia central y medidas de posición"
+       ],
+       "3": [
+        "Probabilidad y sus reglas",
+        "Probabilidad condicionada y compuesta",
+        "Conteo"
+       ],
+       "4": [
+        "Medidas de dispersión",
+        "Rango, desviación y varianza",
+        "Análisis de tendencias"
+       ]
+      }
+     }
     }
    ]
   },
