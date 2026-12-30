@@ -1795,7 +1795,141 @@
     {
      "nombre": "Ética y Valores",
      "plan": "https://drive.google.com/open?id=1kqVmYV7R53HmNehDWZ9GIDygerAVcrRe",
-     "temas": {}
+     "temas": {
+      "1": {
+       "1": [
+        "Identidad y autonomía",
+        "Cualidades y fortalezas",
+        "Autoestima y responsabilidades"
+       ],
+       "2": [
+        "Reconocimiento y expresión de emociones",
+        "Empatía y autocuidado"
+       ],
+       "3": [
+        "Relaciones interpersonales",
+        "Respeto, amistad y cooperación",
+        "Normas y acuerdos"
+       ],
+       "4": [
+        "Convivencia y paz",
+        "Conflicto y diálogo",
+        "Perdón y reconciliación"
+       ]
+      },
+      "2": {
+       "1": [
+        "Autoconocimiento e identidad",
+        "Emociones y autocuidado"
+       ],
+       "2": [
+        "Empatía y diversidad",
+        "Inclusión y solidaridad"
+       ],
+       "3": [
+        "Comunicación asertiva",
+        "Trabajo en equipo",
+        "Acuerdos"
+       ],
+       "4": [
+        "Resolución de conflictos",
+        "Negociación y mediación"
+       ]
+      },
+      "3": {
+       "1": [
+        "Autonomía y responsabilidad",
+        "Decisiones y consecuencias"
+       ],
+       "2": [
+        "Derechos y deberes",
+        "Dignidad y justicia"
+       ],
+       "3": [
+        "Ciudadanía y participación",
+        "Liderazgo y bien común"
+       ],
+       "4": [
+        "Convivencia y cultura de paz",
+        "Mediación y reconciliación"
+       ]
+      },
+      "4": {
+       "1": [
+        "Identidad y proyecto personal",
+        "Valores y toma de decisiones"
+       ],
+       "2": [
+        "Diversidad e inclusión",
+        "Igualdad, equidad y no discriminación"
+       ],
+       "3": [
+        "Participación democrática",
+        "Gobierno escolar y liderazgo"
+       ],
+       "4": [
+        "Cultura de paz",
+        "Justicia restaurativa y perdón"
+       ]
+      },
+      "5": {
+       "1": [
+        "Identidad y proyecto de vida",
+        "Autoestima y metas"
+       ],
+       "2": [
+        "Pluralidad y diversidad cultural",
+        "Derechos humanos"
+       ],
+       "3": [
+        "Ciudadanía y liderazgo",
+        "Democracia y responsabilidad social"
+       ],
+       "4": [
+        "Formación integral",
+        "Habilidades socioemocionales",
+        "Resolución de conflictos"
+       ]
+      },
+      "6": {
+       "1": [
+        "Aceptación de la identidad",
+        "El valor del cuerpo",
+        "Trabajo en equipo"
+       ],
+       "2": [
+        "La familia y sus valores",
+        "Ambiente escolar",
+        "La violencia en la escuela"
+       ],
+       "3": [
+        "La responsabilidad personal y comunitaria",
+        "Normas institucionales"
+       ],
+       "4": [
+        "Ambiente escolar y contaminación",
+        "El ambiente social y del aula"
+       ]
+      },
+      "7": {
+       "1": [
+        "La personalidad y la autoimagen",
+        "Optimismo y superación del fracaso"
+       ],
+       "2": [
+        "Sentimientos en la familia",
+        "La fraternidad"
+       ],
+       "3": [
+        "La sexualidad humana",
+        "Principios éticos en las relaciones"
+       ],
+       "4": [
+        "La relación con el otro",
+        "Ética de las redes sociales"
+       ]
+      }
+     }
     }
    ]
   },
