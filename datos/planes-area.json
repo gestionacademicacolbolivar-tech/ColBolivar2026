@@ -2199,7 +2199,56 @@
     {
      "nombre": "Ciencias Económicas y Políticas",
      "plan": "https://drive.google.com/open?id=1nMfzw0shGcizpsmtYXSC52kKrYMg5KXH",
-     "temas": {}
+     "temas": {
+      "10": {
+       "1": [
+        "¿Para qué la economía y la política?",
+        "Organización política y económica",
+        "Organización del Estado"
+       ],
+       "2": [
+        "La economía, su estructura y desarrollo",
+        "Bienes y servicios",
+        "Factores y relaciones de producción",
+        "Modos de producción"
+       ],
+       "3": [
+        "Finanzas públicas y tributación en Colombia",
+        "Control público y económico",
+        "La banca central",
+        "Política monetaria y sistema financiero"
+       ],
+       "4": [
+        "El Estado colombiano",
+        "La producción y el territorio",
+        "Planes de desarrollo",
+        "Teorías económicas"
+       ]
+      },
+      "11": {
+       "1": [
+        "Macroeconomía",
+        "Definición y sectores de la economía",
+        "Sectores primario, secundario, terciario y cuaternario"
+       ],
+       "2": [
+        "Modelo económico colombiano",
+        "Historia de los modelos económicos",
+        "Tipos de modelos económicos"
+       ],
+       "3": [
+        "Mundialización de la economía",
+        "La economía en la Constitución",
+        "Art. 334 y Ley 100",
+        "Organismos internacionales de crédito"
+       ],
+       "4": [
+        "Ciclos de la economía",
+        "Prosperidad, recesión, depresión y recuperación",
+        "Crecimiento y desarrollo económico"
+       ]
+      }
+     }
     },
     {
      "nombre": "Geografía e Historia",
