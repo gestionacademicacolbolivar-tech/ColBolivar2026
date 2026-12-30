@@ -1815,7 +1815,237 @@
     {
      "nombre": "Informática",
      "plan": "https://drive.google.com/open?id=1Fs-FFv0tUdoy9Bh6JO62_3wO_hLryy79",
-     "temas": {}
+     "temas": {
+      "1": {
+       "1": [
+        "Mi cuerpo y el computador",
+        "Elementos naturales y artefactos",
+        "Los juguetes",
+        "Normas de la sala y el mouse"
+       ],
+       "2": [
+        "Familias y sus artefactos",
+        "La tecnología y sus cuidados",
+        "Partes del computador"
+       ],
+       "3": [
+        "Herramientas de oficios de la comunidad",
+        "Seguridad en el colegio",
+        "Utilidades del computador"
+       ],
+       "4": [
+        "Características de las herramientas",
+        "Historia de artefactos",
+        "El teclado"
+       ]
+      },
+      "2": {
+       "1": [
+        "Mis juguetes son artefactos",
+        "Juguetes de ayer y hoy",
+        "El computador y sus partes"
+       ],
+       "2": [
+        "Electrodomésticos, herramientas y máquinas",
+        "Manejo del mouse y sistema operativo"
+       ],
+       "3": [
+        "Evolución de la radio y la televisión",
+        "Tipos de muebles",
+        "Videojuegos"
+       ],
+       "4": [
+        "Elementos de oficina",
+        "Dispositivos de almacenamiento"
+       ]
+      },
+      "3": {
+       "1": [
+        "Servicios públicos y viviendas",
+        "Procesador de textos"
+       ],
+       "2": [
+        "Fábricas textiles y materia prima",
+        "Evolución del computador, impresora y escáner"
+       ],
+       "3": [
+        "De la tienda al supermercado",
+        "Clasificación de basuras",
+        "Hoja de cálculo"
+       ],
+       "4": [
+        "Medios de transporte y energía",
+        "Seguridad vial",
+        "Gráficas de barras"
+       ]
+      },
+      "4": {
+       "1": [
+        "Recursos naturales y materias primas",
+        "Reciclaje",
+        "Internet"
+       ],
+       "2": [
+        "Artesanías, máquinas y herramientas",
+        "Historia del papel",
+        "Presentador de ideas"
+       ],
+       "3": [
+        "Materiales y energía",
+        "Navegación sana",
+        "Organigramas y mapas mentales"
+       ],
+       "4": [
+        "Proceso y producto tecnológico",
+        "Página web y correo electrónico"
+       ]
+      },
+      "5": {
+       "1": [
+        "La cámara oscura y la fotografía",
+        "Grabación de video"
+       ],
+       "2": [
+        "El sonido y su grabación",
+        "Contaminación auditiva"
+       ],
+       "3": [
+        "Evolución tecnológica por edades",
+        "Presentaciones con diapositivas"
+       ],
+       "4": [
+        "Historia de Internet, navegadores y buscadores",
+        "Programación por bloques"
+       ]
+      },
+      "6": {
+       "1": [
+        "Evolución de técnicas, herramientas y materiales",
+        "Inventos trascendentales"
+       ],
+       "2": [
+        "Funcionamiento de artefactos y sistemas",
+        "Impacto en la solución de problemas",
+        "Uso de las TIC"
+       ],
+       "3": [
+        "Organización del trabajo",
+        "Soluciones a problemas del entorno",
+        "Bocetos y planos"
+       ],
+       "4": [
+        "Iniciativas comunitarias y ambientales",
+        "Ventajas y desventajas de procesos"
+       ]
+      },
+      "7": {
+       "1": [
+        "Técnicas y conceptos de otras disciplinas",
+        "Concepto de sistema"
+       ],
+       "2": [
+        "Normas de seguridad",
+        "Instrumentos de medición",
+        "Maquetas y prototipos",
+        "Explorador de Windows"
+       ],
+       "3": [
+        "Alternativas tecnológicas y criterios",
+        "Fallas en sistemas",
+        "Factores que influyen en las soluciones"
+       ],
+       "4": [
+        "Costos y beneficios",
+        "Uso racional de artefactos",
+        "Uso legal de recursos"
+       ]
+      },
+      "8": {
+       "1": [
+        "Conceptos del conocimiento tecnológico",
+        "Interacción entre sistemas"
+       ],
+       "2": [
+        "Fuentes de energía",
+        "Mediciones y errores",
+        "Factura de servicios",
+        "Procesador de textos"
+       ],
+       "3": [
+        "Soluciones tecnológicas: costos y eficiencia",
+        "Seguridad y ergonomía"
+       ],
+       "4": [
+        "Patentes y derechos de autor",
+        "Uso responsable de sistemas tecnológicos"
+       ]
+      },
+      "9": {
+       "1": [
+        "Principios científicos en artefactos",
+        "Sistemas de control",
+        "Tecnología digital"
+       ],
+       "2": [
+        "Protección y normas de seguridad",
+        "Uso responsable de las TIC",
+        "Fórmulas en hoja de cálculo"
+       ],
+       "3": [
+        "Transformación de materiales",
+        "Diseño de prototipos"
+       ],
+       "4": [
+        "Sobreexplotación de recursos",
+        "Contaminación",
+        "Energía y alternativas"
+       ]
+      },
+      "10": {
+       "1": [
+        "Evolución tecnológica y cambio social",
+        "Transferencia tecnológica",
+        "Presentaciones"
+       ],
+       "2": [
+        "Producción y manufactura",
+        "Mantenimiento",
+        "Seguridad industrial",
+        "Algoritmos"
+       ],
+       "3": [
+        "Diseño de instrumentos",
+        "Restricciones y fallas",
+        "Diagramas de flujo"
+       ],
+       "4": [
+        "Impacto en medicina, agricultura e industria",
+        "Lenguajes de programación"
+       ]
+      },
+      "11": {
+       "1": [
+        "Avances de ciencia y técnica",
+        "Control por realimentación",
+        "Metrología y calidad",
+        "Redes"
+       ],
+       "2": [
+        "Manuales, planos y esquemas",
+        "Modelos y prototipos",
+        "Servicios de Internet"
+       ],
+       "3": [
+        "Antropometría y ergonomía",
+        "Optimización de soluciones"
+       ],
+       "4": [
+        "Implicaciones sociales y ambientales",
+        "Proyectos tecnológicos",
+        "El video"
+       ]
+      }
+     }
     }
    ]
   },
