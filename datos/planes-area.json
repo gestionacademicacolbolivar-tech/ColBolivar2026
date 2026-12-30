@@ -2204,7 +2204,162 @@
     {
      "nombre": "Geografía e Historia",
      "plan": "https://drive.google.com/open?id=1VGnxc3mD-LgNhIerTpYYXxjh2J2oGN_G",
-     "temas": {}
+     "temas": {
+      "1": {
+       "2": [
+        "Días y meses",
+        "Tiempo: ayer, hoy y mañana",
+        "Identidad personal y emociones"
+       ],
+       "3": [
+        "La familia: tipologías y costumbres",
+        "Grupos sociales",
+        "Profesiones y oficios"
+       ],
+       "4": [
+        "La vivienda y sus tipos",
+        "Materiales de construcción",
+        "Cambios en el espacio habitado"
+       ]
+      },
+      "2": {
+       "1": [
+        "Paisaje natural y geográfico",
+        "Formas del relieve",
+        "Clima y pisos térmicos"
+       ],
+       "2": [
+        "Puntos cardinales, planos y mapas",
+        "El trabajo de los historiadores",
+        "Fuentes históricas"
+       ],
+       "3": [
+        "El trabajo en las primeras comunidades y hoy",
+        "Evolución de la vivienda",
+        "Objetos de ayer y de hoy"
+       ],
+       "4": [
+        "El municipio y sus autoridades",
+        "Distritos especiales",
+        "Medios de transporte y comunicación"
+       ]
+      },
+      "4": {
+       "1": [
+        "Límites geográficos de Colombia",
+        "Países fronterizos",
+        "Usos del suelo"
+       ],
+       "2": [
+        "Pueblos indígenas y familias lingüísticas",
+        "Organizaciones sociales y económicas"
+       ],
+       "3": [
+        "Necesidades básicas del ser humano",
+        "Satisfacción de necesidades en la comunidad"
+       ],
+       "4": [
+        "La vida antes de los servicios públicos",
+        "Acceso a la tecnología y la salud"
+       ]
+      },
+      "5": {
+       "1": [
+        "Ubicación y posición geográfica de Colombia",
+        "Océanos",
+        "Organización territorial"
+       ],
+       "2": [
+        "Política y economía en la Colonia",
+        "Sociedad y cultura colonial"
+       ],
+       "3": [
+        "Colombia en la segunda mitad del siglo XIX",
+        "La Regeneración y la Constitución de 1886",
+        "Guerra de los Mil Días"
+       ],
+       "4": [
+        "Colombia en la segunda mitad del siglo XX",
+        "Frente Nacional",
+        "Procesos de paz"
+       ]
+      },
+      "6": {
+       "2": [
+        "Fenómenos climáticos",
+        "Origen de la agricultura"
+       ],
+       "4": [
+        "Mayas, aztecas, incas y chibchas",
+        "Aportes de las sociedades prehispánicas"
+       ]
+      },
+      "7": {
+       "2": [
+        "El Imperio Romano: sistema político, económico y militar",
+        "Crisis del Imperio"
+       ],
+       "4": [
+        "Origen y cambios de la ciudadanía",
+        "Respeto a las opiniones ajenas"
+       ]
+      },
+      "8": {
+       "2": [
+        "Revoluciones de los siglos XVIII y XIX",
+        "Revolución francesa e industrial"
+       ],
+       "3": [
+        "Procesos de independencia de los pueblos americanos"
+       ],
+       "4": [
+        "Modernización de Colombia en los siglos XIX y XX"
+       ]
+      },
+      "9": {
+       "2": [
+        "Aporte de los grupos étnicos a la identidad"
+       ],
+       "3": [
+        "Cambios sociales en Colombia entre los siglos XIX y XX",
+        "Abolición de la esclavitud",
+        "Movimiento obrero"
+       ],
+       "4": [
+        "Consecuencias de las acciones que causan sufrimiento"
+       ]
+      },
+      "10": {
+       "2": [
+        "La Violencia en Colombia",
+        "El Frente Nacional",
+        "Surgimiento de la guerrilla"
+       ],
+       "3": [
+        "Imperialismo y nacionalismo",
+        "Guerras mundiales y Revolución Rusa",
+        "Guerra Fría"
+       ],
+       "4": [
+        "Origen del bipartidismo",
+        "La Violencia y sus relaciones actuales"
+       ]
+      },
+      "11": {
+       "2": [
+        "La posición de la mujer en el siglo XX"
+       ],
+       "3": [
+        "El orden mundial en el siglo XX",
+        "Globalización",
+        "Dictaduras en América Latina"
+       ],
+       "4": [
+        "Arte e ideologías del siglo XX",
+        "Orden mundial y globalización"
+       ]
+      }
+     }
     }
    ]
   },
