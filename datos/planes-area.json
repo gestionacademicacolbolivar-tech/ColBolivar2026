@@ -2189,7 +2189,118 @@
     {
      "nombre": "Artística",
      "plan": "https://drive.google.com/open?id=1E8UPvX7rL9xk9BEr7Z2TOO-Bxa_v7Vmk",
-     "temas": {}
+     "temas": {
+      "1": {
+       "1": [
+        "Sonidos agudos y graves",
+        "Ritmo",
+        "Percusión corporal"
+       ],
+       "2": [
+        "Líneas y formas",
+        "Colores primarios y secundarios",
+        "Dactilopintura, rasgado y collage"
+       ],
+       "3": [
+        "Modelado con plastilina",
+        "Plegado y reciclaje artístico",
+        "Texturas y relieves"
+       ],
+       "4": [
+        "Expresión corporal",
+        "Rondas y danzas infantiles",
+        "Símbolos y tradiciones de Cúcuta"
+       ]
+      },
+      "2": {
+       "1": [
+        "Discriminación auditiva",
+        "Instrumentos musicales",
+        "Estructuras rítmicas"
+       ],
+       "2": [
+        "Colores cálidos y fríos",
+        "Paisajes",
+        "Puntillismo, collage y estampado"
+       ],
+       "3": [
+        "Modelado y papel maché",
+        "Origami",
+        "Texturas y relieves"
+       ],
+       "4": [
+        "Expresión corporal y juegos teatrales",
+        "Danzas infantiles",
+        "Patrimonio de Norte de Santander"
+       ]
+      },
+      "3": {
+       "1": [
+        "Notas y figuras musicales",
+        "Estructuras rítmicas",
+        "Ejecución de marimba"
+       ],
+       "2": [
+        "Teoría del color",
+        "Sombreado y perspectiva básica",
+        "Acuarela"
+       ],
+       "3": [
+        "Modelado y relieve",
+        "Escultura sencilla",
+        "Arte con material reciclable"
+       ],
+       "4": [
+        "Lenguaje no verbal",
+        "Juegos teatrales y coreografías",
+        "Danzas tradicionales"
+       ]
+      },
+      "4": {
+       "1": [
+        "Notas y lectura de figuras musicales",
+        "Pentagrama",
+        "Ejecución de marimba"
+       ],
+       "2": [
+        "Círculo cromático",
+        "Luz, sombra y perspectiva",
+        "Carboncillo, témpera y acuarela"
+       ],
+       "3": [
+        "Escultura y relieve",
+        "Instalaciones sencillas",
+        "Composición tridimensional"
+       ],
+       "4": [
+        "Teatro escolar",
+        "Coreografías",
+        "Patrimonio cultural de Cúcuta"
+       ]
+      },
+      "5": {
+       "1": [
+        "Lectura musical y pentagrama",
+        "Estructuras rítmicas",
+        "Ejecución de marimba"
+       ],
+       "2": [
+        "Armonías cromáticas",
+        "Perspectiva, luz y sombra",
+        "Técnicas mixtas"
+       ],
+       "3": [
+        "Escultura e instalaciones",
+        "Arte reciclado",
+        "Proyecto plástico"
+       ],
+       "4": [
+        "Creación de personajes y teatro",
+        "Coreografías",
+        "Manifestaciones artísticas regionales"
+       ]
+      }
+     }
     }
    ]
   },
