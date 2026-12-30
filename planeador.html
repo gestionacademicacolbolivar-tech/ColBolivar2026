@@ -63,7 +63,7 @@ const PARECIDAS={'LECO':'Lenguaje','Laboratorio de Inglés':'Inglés','Inglés T
 const delPlan=()=>P.areas.flatMap(a=>a.asignaturas).find(x=>x.nombre===$('materia').value);
 const opciones=l=>l.map(m=>`<option>${esc(m)}`).join('');
 function materias(){const g=$('grado').value;
- $('materia').innerHTML=g==='Transición'||!P.areas.length?opciones(K.bandas[banda(g)]):P.areas.map(a=>`<optgroup label="${esc(a.area)}">${opciones(a.asignaturas.map(x=>x.nombre))}</optgroup>`).join('')+'<optgroup label="Primaria (área general)">'+opciones(['Matemáticas','Ciencias Naturales','Ciencias Sociales','Lenguaje','Inglés'])+'</optgroup>';temas()}
+ $('materia').innerHTML=g==='Transición'||!P.areas.length?opciones(K.bandas[banda(g)]):P.areas.map(a=>`<optgroup label="${esc(a.area)}">${opciones(a.asignaturas.map(x=>x.nombre))}</optgroup>`).join('')+'<optgroup label="Primaria (área general)">'+opciones(['Matemáticas','Ciencias Naturales','Ciencias Sociales','Lenguaje'])+'</optgroup>';temas()}
 function temas(){const m=$('materia').value,x=delPlan(),oficiales=x?.temas?.[$('grado').value]?.[$('periodo').value];
  const l=oficiales||(K.temas[K.familias[m]||K.familias[PARECIDAS[m]]]||{})[$('grado').value]||[];
  $('temas').innerHTML=(x?`<p><a href="${esc(x.plan)}" target="_blank" rel="noopener">📘 Abrir el plan de área de ${esc(m)}</a></p>`:'')+(l.length?`<p>${oficiales?'Temas del plan de área para este periodo:':'Temas sugeridos (no son del plan de área; verifícalos):'}</p>`+l.map(t=>`<label><input type="checkbox" value="${esc(t)}">${esc(t)}</label>`).join(''):'<p>Aún no hay temas cargados. Cópialos de tu plan de área en la casilla de abajo.</p>')}

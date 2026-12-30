@@ -466,6 +466,203 @@
    "area": "Humanidades",
    "asignaturas": [
     {
+     "nombre": "Inglés",
+     "plan": "https://drive.google.com/open?id=113FNehsyM7onTkbwhJA_6E9nghLwZFkP",
+     "temas": {
+      "3": {
+       "1": [
+        "Alphabet",
+        "Vocabulario de familia y rutinas",
+        "Verbo to be en presente",
+        "Pronombres personales",
+        "Números y la hora"
+       ],
+       "2": [
+        "Familia, amigos y rutinas diarias",
+        "Alimentos y lugares",
+        "Can / can't",
+        "Plurales",
+        "There is / there are"
+       ],
+       "3": [
+        "Comida, bebida y lugares de la comunidad",
+        "El clima y las estaciones",
+        "Animales y naturaleza",
+        "Have / has",
+        "Presente continuo"
+       ],
+       "4": [
+        "Objetos del salón y comandos",
+        "Preposiciones de lugar",
+        "Transportes y seguridad vial",
+        "Must / mustn't"
+       ]
+      },
+      "5": {
+       "1": [
+        "Hábitos diarios y estilos de vida",
+        "Preferencias y gustos",
+        "Presente simple",
+        "Adverbios de frecuencia"
+       ],
+       "2": [
+        "Cuentos y narraciones cortas",
+        "Vocabulario de rutinas",
+        "Once upon a time"
+       ],
+       "3": [
+        "Historias tradicionales y eventos del pasado",
+        "Pasado simple",
+        "Adverbios de tiempo",
+        "Conjunción and"
+       ],
+       "4": [
+        "Eventos familiares, fiestas y tradiciones",
+        "Because y so",
+        "Should / would",
+        "Problemas y soluciones ambientales"
+       ]
+      },
+      "6": {
+       "1": [
+        "Saludos y presentaciones",
+        "Abecedario y números",
+        "Colores y nacionalidades"
+       ],
+       "2": [
+        "Verbo to be",
+        "Adjetivos posesivos",
+        "Preguntas y respuestas"
+       ],
+       "3": [
+        "Miembros de la familia",
+        "Descripciones físicas y personalidad",
+        "Demostrativos",
+        "Artículos a/an"
+       ],
+       "4": [
+        "Rutinas y tiempo libre",
+        "Presente simple",
+        "Festivales y celebraciones",
+        "Preguntas Wh-"
+       ]
+      },
+      "7": {
+       "1": [
+        "Comidas típicas y hábitos alimenticios",
+        "Cantidades y preferencias"
+       ],
+       "2": [
+        "Sustantivos contables e incontables",
+        "Cuantificadores",
+        "Alimentos, bebidas y hábitos saludables"
+       ],
+       "3": [
+        "Actividades de ocio y deportes",
+        "Verbos modales",
+        "Expresiones de habilidad"
+       ],
+       "4": [
+        "Cuidado del medio ambiente y reciclaje",
+        "Cambio climático y desastres naturales",
+        "Comparativos y superlativos",
+        "Will / won't y futuro continuo"
+       ]
+      },
+      "8": {
+       "1": [
+        "Deportes y hobbies",
+        "Verbos + ing / to",
+        "Comparativos y superlativos"
+       ],
+       "2": [
+        "Identidades culturales y urbanas",
+        "Should / could",
+        "Acciones sociales"
+       ],
+       "3": [
+        "Héroes modernos y scouting",
+        "Pasado simple",
+        "Condicional cero",
+        "Salud financiera"
+       ],
+       "4": [
+        "Finanza responsable y publicidad",
+        "Presente perfecto y voz pasiva",
+        "Condicional 1",
+        "Manufactura colombiana y empleos"
+       ]
+      },
+      "9": {
+       "1": [
+        "Used to y hábitos del pasado",
+        "Modales de habilidad can / could",
+        "Hobbies pasados y actuales"
+       ],
+       "2": [
+        "Cultura juvenil y estilos de vida",
+        "Hobbies y tiempo libre",
+        "Situaciones hipotéticas"
+       ],
+       "3": [
+        "Trabajo, economía y futuro profesional",
+        "Condicional segundo",
+        "Problemas sociales y ambientales"
+       ],
+       "4": [
+        "Cultura nativa y medio ambiente",
+        "Turismo sostenible",
+        "Presente perfecto y voz pasiva",
+        "Will y going to"
+       ]
+      },
+      "10": {
+       "1": [
+        "Sueños y metas personales",
+        "Primer y segundo condicional",
+        "Futuro profesional"
+       ],
+       "2": [
+        "Verbos modales",
+        "Habilidades y profesiones",
+        "Tecnología y futuro académico"
+       ],
+       "3": [
+        "Tecnología y comunicación",
+        "Habilidades digitales",
+        "Reported speech y Wh-questions"
+       ],
+       "4": [
+        "Derechos humanos y ciudadanía global",
+        "Medio ambiente y turismo ecológico",
+        "Phrasal verbs y voz pasiva"
+       ]
+      },
+      "11": {
+       "1": [
+        "Roles de género y relaciones humanas",
+        "Habilidades y fortalezas personales"
+       ],
+       "2": [
+        "Mi mundo y yo",
+        "Cláusulas relativas",
+        "Modales de posibilidad",
+        "Relaciones responsables"
+       ],
+       "3": [
+        "Sexualidad responsable",
+        "Tiempos mixtos y gerundio",
+        "Cambio climático y economía verde"
+       ],
+       "4": [
+        "Impacto humano en el ambiente",
+        "Causa y efecto y tiempos perfectos",
+        "Diversidad cultural y tradiciones"
+       ]
+      }
+     }
+    },
+    {
      "nombre": "Lengua Castellana",
      "plan": "https://drive.google.com/open?id=113FNehsyM7onTkbwhJA_6E9nghLwZFkP",
      "temas": {
