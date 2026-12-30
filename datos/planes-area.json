@@ -2418,7 +2418,27 @@
     {
      "nombre": "Filosofía",
      "plan": "https://drive.google.com/open?id=1KYUy-dpbDQFoZbPLCZW1nJFuDARGG3Q3",
-     "temas": {}
+     "temas": {
+      "10": {
+       "1": [
+        "La filosofía y su propósito",
+        "La reflexión filosófica",
+        "Mitología griega",
+        "Del mito al logos",
+        "Sofistas y presocráticos",
+        "Ramas de la filosofía"
+       ]
+      },
+      "11": {
+       "1": [
+        "La lógica y sus conceptos básicos",
+        "Principios lógicos",
+        "Leyes y normas de la lógica",
+        "Lógica clásica aristotélica",
+        "Lógica proposicional"
+       ]
+      }
+     }
     }
    ]
   }
