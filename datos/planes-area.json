@@ -2162,7 +2162,210 @@
     {
      "nombre": "Educación Física",
      "plan": "https://drive.google.com/open?id=17L_In-NyZTpAfYrtilkOPfbkGnGtCf80",
-     "temas": {}
+     "temas": {
+      "1": {
+       "1": [
+        "Esquema corporal mediante juego",
+        "Partes del cuerpo y sus funciones"
+       ],
+       "2": [
+        "Coordinación al ritmo de música",
+        "Lateralidad"
+       ],
+       "3": [
+        "Juegos con reglas básicas y trabajo en equipo",
+        "Habilidades motrices"
+       ],
+       "4": [
+        "Actividad física y salud",
+        "Resistencia y coordinación"
+       ]
+      },
+      "2": {
+       "1": [
+        "Habilidades de movimiento y lanzamiento",
+        "Beneficios del ejercicio físico"
+       ],
+       "2": [
+        "Coordinación y equilibrio",
+        "Esquema corporal"
+       ],
+       "3": [
+        "Trabajo en equipo",
+        "Normas de convivencia en actividades lúdicas"
+       ]
+      },
+      "3": {
+       "1": [
+        "Patrones motrices en actividades recreativas",
+        "Partes del cuerpo en el movimiento"
+       ],
+       "2": [
+        "Coordinación rítmica",
+        "Desplazamientos en direcciones y niveles"
+       ],
+       "3": [
+        "Juegos predeportivos y normas",
+        "Estrategias en el juego"
+       ],
+       "4": [
+        "Actividad física, salud física y mental",
+        "Cooperación"
+       ]
+      },
+      "4": {
+       "1": [
+        "Habilidades básicas en contextos deportivos",
+        "Postura correcta"
+       ],
+       "2": [
+        "Coordinación dinámica general y específica",
+        "Movimientos rítmicos"
+       ],
+       "3": [
+        "Solución de problemas en grupo",
+        "Normas en juegos y deportes"
+       ],
+       "4": [
+        "Capacidades físicas básicas",
+        "Hábitos saludables"
+       ]
+      },
+      "5": {
+       "1": [
+        "Habilidades motrices combinadas",
+        "Situaciones predeportivas"
+       ],
+       "2": [
+        "Equilibrio y coordinación",
+        "Movimiento rítmico grupal"
+       ],
+       "3": [
+        "Estrategias en actividades grupales",
+        "Reglas en juegos competitivos"
+       ],
+       "4": [
+        "Capacidades físicas: resistencia, fuerza y flexibilidad"
+       ]
+      },
+      "6": {
+       "1": [
+        "Técnicas básicas en deportes",
+        "Calentamiento, hidratación y alimentación",
+        "Iniciación deportiva"
+       ],
+       "2": [
+        "Coordinación fina y gruesa",
+        "Equilibrio, desplazamientos y giros",
+        "Ritmo grupal"
+       ],
+       "3": [
+        "Tácticas básicas",
+        "Reglas y convivencia",
+        "Comunicación en equipo"
+       ],
+       "4": [
+        "Capacidades físicas básicas",
+        "Ejercicio físico regular",
+        "Evaluación del rendimiento"
+       ]
+      },
+      "7": {
+       "1": [
+        "Técnicas en deportes colectivos e individuales",
+        "Calentamiento y prevención de lesiones"
+       ],
+       "2": [
+        "Coordinación y equilibrio",
+        "Movimientos combinados",
+        "Rítmica y destrezas motoras"
+       ],
+       "3": [
+        "Estrategias en juegos y deportes",
+        "Tácticas de equipo",
+        "Valores en el deporte"
+       ],
+       "4": [
+        "Capacidades físicas básicas",
+        "Bienestar integral",
+        "Hábitos saludables"
+       ]
+      },
+      "8": {
+       "1": [
+        "Técnicas avanzadas en deportes",
+        "Estrategias y rendimiento deportivo"
+       ],
+       "2": [
+        "Coordinación avanzada",
+        "Flexibilidad, resistencia y fuerza"
+       ],
+       "3": [
+        "Estrategias deportivas de competencia",
+        "Normas y respeto",
+        "Valores en el deporte"
+       ],
+       "4": [
+        "Capacidades físicas",
+        "Beneficios del ejercicio para la salud"
+       ]
+      },
+      "9": {
+       "1": [
+        "Deportes colectivos e individuales: control y precisión",
+        "Rendimiento deportivo"
+       ],
+       "2": [
+        "Coordinación y movimientos complejos",
+        "Fuerza, resistencia y velocidad"
+       ],
+       "3": [
+        "Tácticas deportivas avanzadas",
+        "Trabajo colaborativo y normas"
+       ],
+       "4": [
+        "Evaluación de capacidades físicas",
+        "Plan de mejora",
+        "Actividad física y salud"
+       ]
+      },
+      "10": {
+       "1": [
+        "Habilidades físicas avanzadas",
+        "Estrategias tácticas y toma de decisiones"
+       ],
+       "2": [
+        "Coordinación y agilidad",
+        "Fuerza, resistencia y flexibilidad"
+       ],
+       "3": [
+        "Tácticas en deportes de equipo",
+        "Respeto y trabajo en equipo"
+       ],
+       "4": [
+        "Capacidades físicas",
+        "Ejercicio físico y salud"
+       ]
+      },
+      "11": {
+       "1": [
+        "Acondicionamiento físico avanzado",
+        "Planificación del entrenamiento"
+       ],
+       "2": [
+        "Deportes individuales y colectivos",
+        "Capacidades físicas específicas"
+       ],
+       "3": [
+        "Tácticas avanzadas",
+        "Trabajo en equipo y liderazgo"
+       ],
+       "4": [
+        "Evaluación del rendimiento físico",
+        "Bienestar y salud"
+       ]
+      }
+     }
     }
    ]
   },
